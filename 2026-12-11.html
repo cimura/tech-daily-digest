@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Official Tech Digest — 2026-12-11</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #182234;
+      --border: #253147;
+      --text: #e6edf7;
+      --text-muted: #93a3bc;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --google: #4285f4;
+      --aws: #ff9900;
+      --azure: #00a4ef;
+      --cloudflare: #f38020;
+      --github: #a371f7;
+      --ai: #10b981;
+      --hot-bg: rgba(239, 68, 68, 0.16);
+      --hot-text: #fca5a5;
+      --hot-border: rgba(239, 68, 68, 0.35);
+      --warm-bg: rgba(245, 158, 11, 0.16);
+      --warm-text: #fcd34d;
+      --warm-border: rgba(245, 158, 11, 0.35);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fc;
+        --surface: #ffffff;
+        --surface-2: #f1f5f9;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --accent: #2563eb;
+        --accent-soft: rgba(37, 99, 235, 0.08);
+        --hot-bg: #fef2f2;
+        --hot-text: #b91c1c;
+        --hot-border: #fecaca;
+        --warm-bg: #fffbeb;
+        --warm-text: #b45309;
+        --warm-border: #fde68a;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(66, 133, 244, 0.15), rgba(16, 185, 129, 0.10));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      margin-bottom: 28px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .badge-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+    }
+
+    .back-link { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub { color: var(--text-muted); font-size: 0.96rem; max-width: 820px; }
+
+    .executive-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .executive-summary h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .trend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .trend-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .trend-item strong { display: block; margin-bottom: 4px; font-size: 0.92rem; }
+    .trend-item p { color: var(--text-muted); font-size: 0.86rem; line-height: 1.6; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(10px);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    @media (prefers-color-scheme: light) {
+      .controls { background: rgba(246, 248, 252, 0.92); }
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 28px;
+    }
+
+    .toc-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .toc ol {
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 6px 24px;
+      font-size: 0.9rem;
+    }
+
+    .articles { display: flex; flex-direction: column; gap: 26px; }
+
+    article.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    article.card:hover { border-color: var(--accent); }
+    article.card.hidden { display: none; }
+
+    .media-wrap {
+      position: relative;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .media-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .media-caption {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(11, 15, 23, 0.78);
+      color: #e6edf7;
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .svg-diagram-wrap {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(16, 185, 129, 0.06));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .svg-diagram-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .card-body { padding: 24px 28px 26px; }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+
+    .meta-left, .meta-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .source-tag {
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 0.78rem;
+    }
+
+    .src-google { background: var(--google); }
+    .src-aws { background: var(--aws); color: #111; }
+    .src-azure { background: var(--azure); }
+    .src-cloudflare { background: var(--cloudflare); }
+    .src-github { background: var(--github); }
+    .src-ai { background: var(--ai); }
+
+    .pub-date { color: var(--text-muted); }
+
+    .buzz-badge {
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid;
+    }
+
+    .buzz-hot {
+      background: var(--hot-bg);
+      color: var(--hot-text);
+      border-color: var(--hot-border);
+    }
+
+    .buzz-warm {
+      background: var(--warm-bg);
+      color: var(--warm-text);
+      border-color: var(--warm-border);
+    }
+
+    .card h3 {
+      font-size: 1.28rem;
+      font-weight: 750;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .summary-box {
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .summary-box-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .summary-box ul { padding-left: 18px; font-size: 0.93rem; }
+    .summary-box li { margin-bottom: 4px; }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .detail-block h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .detail-block p { font-size: 0.91rem; color: var(--text-muted); }
+
+    .social-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .social-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .social-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .metric-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .metric-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .social-body {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .social-body strong { color: var(--text); }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .x-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .x-btn:hover { border-color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .section-grid { grid-template-columns: 1fr; }
+      .card-body { padding: 18px; }
+    }
+
+    footer.page-footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge-date">📅 2026年12月11日（金）版・ビジュアル＆SNS反響付き</span>
+        <a class="back-link" href="./index.html">← アーカイブ一覧へ戻る</a>
+      </div>
+      <h1>Daily Official Tech Digest</h1>
+      <p class="hero-sub">
+        Google Cloud / Google / AWS / Microsoft Azure / Cloudflare / GitHub / OpenAI / Anthropic の公式一次情報から8本を厳選。公式記事の図・写真に加え、X・Hacker News・Reddit・技術ブログでの反響と盛り上がり度をまとめています。
+      </p>
+    </header>
+
+    <section class="executive-summary">
+      <h2>🧭 今日の3大トレンド＆盛り上がりハイライト</h2>
+      <div class="trend-grid">
+        <div class="trend-item">
+          <strong>🔥 最大の話題：耐量子暗号（PQC）移行の前倒し</strong>
+          <p>OpenAI・Anthropic の共同声明は HN で 1,200+ pts・X で公開1時間に数十万表示と大反響。Azure のハイブリッドTLS自動展開や Cloudflare の解説と連動しています。</p>
+        </div>
+        <div class="trend-item">
+          <strong>🔥 賛否沸騰：Nano Banana 3 &amp; エージェント基盤競争</strong>
+          <p>Google の Nano Banana 3 は「レイヤー分離・8K」が絶賛される一方、Reddit で実写表現に数千 upvote の批判も。AWS の 1.1T オープンウェイト「Ergo」も大きな驚きを呼びました。</p>
+        </div>
+        <div class="trend-item">
+          <strong>⚡ 開発・運用実務の進化</strong>
+          <p>Cloudflare Artifacts（4,000万Gitリポジトリ / Durable Object+SQLite）や GitHub Desktop 4.0（4年半ぶりのメジャー更新）がエンジニア界隈で高評価を集めています。</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="controls" aria-label="ソース別フィルタ">
+      <button class="filter-btn active" data-filter="all">すべて (8)</button>
+      <button class="filter-btn" data-filter="hot">🔥 超話題のみ (4)</button>
+      <button class="filter-btn" data-filter="google">Google / GCP (2)</button>
+      <button class="filter-btn" data-filter="aws">AWS (1)</button>
+      <button class="filter-btn" data-filter="azure">Azure (1)</button>
+      <button class="filter-btn" data-filter="cloudflare">Cloudflare (2)</button>
+      <button class="filter-btn" data-filter="github">GitHub (1)</button>
+      <button class="filter-btn" data-filter="ai">OpenAI / Anthropic (1)</button>
+    </nav>
+
+    <section class="toc">
+      <div class="toc-title">本日のトピック目次</div>
+      <ol>
+        <li><a href="#art-1">⚡ [Google Cloud] Gemini Agents グローバル展開と Personal/Team Minis</a></li>
+        <li><a href="#art-2">🔥 [Google] 画像モデル「Nano Banana 3」＆ Kubernetes エージェント基盤「AX」</a></li>
+        <li><a href="#art-3">🔥 [AWS] AWS Context (GA)・Amazon Ergo (1.1T MoE)・AWS Greenlight</a></li>
+        <li><a href="#art-4">🔥 [Azure] ポスト量子TLS（X25519MLKEM768）＆ IIS/ASP.NET「NemesIIS」緊急対策</a></li>
+        <li><a href="#art-5">⚡ [Cloudflare] Artifacts GA：3ヶ月で4,000万Gitリポジトリにスケールした設計</a></li>
+        <li><a href="#art-6">⚡ [Cloudflare] Cloud Workload Security (Beta)：変更前のAPIポリシー検査</a></li>
+        <li><a href="#art-7">⚡ [GitHub] GitHub Desktop 4.0 ＆ Copilot 画像生成 GA</a></li>
+        <li><a href="#art-8">🔥 [OpenAI / Anthropic] 耐量子暗号の共同声明 ＆ Alignment Risk / RSI 研究</a></li>
+      </ol>
+    </section>
+
+    <main class="articles">
+      <!-- Article 1 -->
+      <article class="card" id="art-1" data-source="google" data-buzz="warm">
+        <div class="media-wrap">
+          <img src="https://storage.googleapis.com/gweb-cloudblog-publish/images/12_9_hero_slides_2.max-2500x2500.png" alt="Google Cloud Gemini Agents 公式ヒーロー画像" loading="lazy" onerror="this.closest('.media-wrap').style.display='none'" />
+          <span class="media-caption">出典: Google Cloud Blog 公式記事</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="meta-left">
+              <span class="source-tag src-google">Google Cloud Blog</span>
+              <span class="pub-date">公開日: 2026-12-09 〜 12-10</span>
+            </div>
+            <div class="meta-right">
+              <span class="buzz-badge buzz-warm">⚡ 注目</span>
+            </div>
+          </div>
+          <h3>Gemini Agents のグローバル展開：Personal/Team Minis・マルチモデル対応・オフピーク50%割引</h3>
+          <div class="summary-box">
+            <div class="summary-box-title">3行まとめ</div>
+            <ul>
+              <li>企業向け「Gemini Agents」がグローバル展開され、個人用・チーム用の専用エージェント（Personal/Team Minis）を導入。</li>
+              <li>Google Workspace 全体で共有クラウドメモリを持つほか、Microsoft 365・Salesforce・Jira・Slack と直接連携。</li>
+              <li>Gemini に加え Anthropic Claude（さらに OpenAI モデルもプレビュー予定）を組み合わせ可能なマルチモデル構成に対応。</li>
+            </ul>
+          </div>
+          <div class="section-grid">
+            <div class="detail-block">
+              <h4>技術的なポイント・何が新しいのか</h4>
+              <p>
+                Team Minis には専用のメールアドレスや Google Drive ストレージを割り当てることができ、自然言語だけで業務サブエージェントを立ち上げられます。FinOps 面でも、オフピーク余剰キャパシティを使う「Deferred scheduling」（最大50%割引）やユーザー単位のAIコスト分析を追加しました。
+              </p>
+            </div>
+            <div class="detail-block">
+              <h4>エンジニア・実務への影響</h4>
+              <p>
+                単一モデルへのロックインを避けつつ、Google Workspace・Slack・Jira を横断した業務自動化を1基盤で統制できます。夜間バッチや定期レポート生成は Deferred scheduling で大幅なコスト削減が狙えます。
+              </p>
+            </div>
+          </div>
+          <div class="social-box">
+            <div class="social-header">
+              <span class="social-title">💬 X・コミュニティの反応と盛り上がり</span>
+              <div class="metric-pills">
+                <span class="metric-pill">𝕏 業務自動化界隈で拡散</span>
+                <span class="metric-pill">HN / Reddit IT系で議論</span>
+                <span class="metric-pill">note.com 等で日本語解説</span>
+              </div>
+            </div>
+            <p class="social-body">
+              <strong>好意的な声:</strong> 「単なるサイドバーのチャットから、メールや Drive を持つ“デジタル同僚”へ一歩踏み込んだ」「Gemini と Claude など他社モデルを同一基盤で選べるのが実用的」と高評価。<br />
+              <strong>懸念・論点:</strong> 企業IT管理者のコミュニティ（Reddit 等）では、Team Minis が未承認データに触れないための権限境界・ガバナンス設計に関心が集中しています。
+            </p>
+          </div>
+          <div class="card-footer">
+            <div class="footer-links">
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbLGsTIZJSMMbrh9bNzsxGs6ouVgtGomP7jEImUDpSWtbt0UA_ByCvr8c15j7aMsFS_tDlNCBnaR4MaEKl2Y7NX2qStmow9zm83CM8UPiKmjSU2egOhScIc32jMd46_AMuvZ8Cx18g04Toy_ychyeOFhMpiv1qe6FbCg6xOnUz-WF0NM4t3fnC0Q==" target="_blank" rel="noopener">🔗 公式発表を読む ↗</a>
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH1OeZ7li3Bf1-alCAnvlkiVub32cnrLFAmtKt2n3EYnXYhNIY0aLuXQhPiNF6fAJDx0PI2C4VPnt5gNHQUiRN7BnYARNS_rcvL4OccjXS89Qp_laGEUPdwILfkVjmPUM3xXyHWFdwSarYVQl3e4ZL0D-2QoQ2NjQiju4nXrZkCL7Vvn_KEArumRjGw0ekKasrtRZSU13Sn-XUqCfviNmg=" target="_blank" rel="noopener">💰 コスト機能詳細 ↗</a>
+            </div>
+            <a class="x-btn" href="https://x.com/search?q=%22Gemini%20Agents%22%20OR%20%22Team%20Minis%22&src=typed_query&f=top" target="_blank" rel="noopener">𝕏 で反応を見る ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 2 -->
+      <article class="card" id="art-2" data-source="google" data-buzz="hot">
+        <div class="media-wrap">
+          <img src="https://storage.googleapis.com/gweb-cloudblog-publish/images/Launch_blog_hero__Nano_Banana_3_19201080.max-2600x2600.png" alt="Google Nano Banana 3 公式ヒーロー画像" loading="lazy" onerror="this.closest('.media-wrap').style.display='none'" />
+          <span class="media-caption">出典: Google Cloud Blog — Nano Banana 3 公式記事</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="meta-left">
+              <span class="source-tag src-google">Google Cloud / Developers Blog</span>
+              <span class="pub-date">公開日: 2026年12月上旬</span>
+            </div>
+            <div class="meta-right">
+              <span class="buzz-badge buzz-hot">🔥 超話題</span>
+            </div>
+          </div>
+          <h3>レイヤー分解・8K対応「Nano Banana 3」＆ ローカルから GKE へ展開するエージェント基盤「AX」</h3>
+          <div class="summary-box">
+            <div class="summary-box-title">3行まとめ</div>
+            <ul>
+              <li>Google が「Nano Banana 3」を発表。透過PNG（RGBA）、3〜6枚のレイヤー自動分解、ライブ編集可能な SVG 出力、最大 8K に対応。</li>
+              <li>Google Developers Blog では、AIエージェント環境をマニフェスト1つでローカルPCから GKE へ移行できる「AX」を公開。</li>
+              <li>仮想時計と擬似ペルソナを用いて長期的なエージェント挙動を評価する新手法もあわせて解説。</li>
+            </ul>
+          </div>
+          <div class="section-grid">
+            <div class="detail-block">
+              <h4>技術的なポイント・何が新しいのか</h4>
+              <p>
+                Nano Banana 3 は「ガチャのように再生成し続ける」段階を脱し、背景・オブジェクト・テキストを分離してマスク編集できる本格的な編集スイート志向へと進化しました。AX はサンドボックス分離やネットワーク規則を宣言的に標準化し、開発から本番 GKE へのギャップを埋めます。
+              </p>
+            </div>
+            <div class="detail-block">
+              <h4>エンジニア・実務への影響</h4>
+              <p>
+                フロントエンド・デザイン制作では、レイヤー付き SVG や透過PNGを API 経由で直接生成できるため実務パイプラインへの組み込みが一気に現実的になります。エージェント運用では AX が Kubernetes 本番化の標準テンプレートとして有力です。
+              </p>
+            </div>
+          </div>
+          <div class="social-box">
+            <div class="social-header">
+              <span class="social-title">💬 X・コミュニティの反応と盛り上がり</span>
+              <div class="metric-pills">
+                <span class="metric-pill">Reddit 数千 upvotes</span>
+                <span class="metric-pill">HN ブラインド投票数千票（v3勝率60%）</span>
+                <span class="metric-pill">𝕏 画像生成界隈で賛否沸騰</span>
+              </div>
+            </div>
+            <p class="social-body">
+              <strong>絶賛の声:</strong> HN 有志の比較投票アプリでは数千票を集め v2.1 に対し勝率約60%を記録。「複雑な構図や文字入れ・レイヤー分離は圧倒的に実務向き」とデザイン・開発者から高評価。<br />
+              <strong>批判・ツッコミ:</strong> Reddit（<code>r/GeminiAI</code>）では「v2.1 に比べて人物写真が不自然に滑らか（waxy）で AI スロップ感が増した」というスレッドが数千 upvote を集め、機能性重視 vs 写真リアリズムで激論になっています。
+            </p>
+          </div>
+          <div class="card-footer">
+            <div class="footer-links">
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEkKT4kXeVayjp7d8cxw4-2sZF879_wraEgjGq97dywg-hfLNJSgP5HtlWay9Rf34QPIDd5hzPfIDae2WhoXS5WN98tygGebCJ8n5AjtkgaOqZEpF1VQhu6FWFUQ6BvIQQihm-7EubRw1hjZ7IzYhSTLUEuXEDkq_i50zSoF0oMNVAkw0dq9rZ8cw==" target="_blank" rel="noopener">🎨 Nano Banana 3 公式記事 ↗</a>
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF7LUcV41NteLG4srmB84hsqas5lgWHuXEsXcINSpVaHjPgLIpRS-vZNg-X1_9v0wBcauLuDhiZW4-UpqCcMOdp2-7IC2tGTCJW98CQlXLTRpHjh7ep2OQdkIzvzRKXwqpWq3VoXklWTvp6ihRUSxGWCE_iImlHV0qTlVLV" target="_blank" rel="noopener">🔗 AX（Developers Blog）↗</a>
+            </div>
+            <a class="x-btn" href="https://x.com/search?q=%22Nano%20Banana%203%22&src=typed_query&f=top" target="_blank" rel="noopener">𝕏 で反応を見る ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 3 -->
+      <article class="card" id="art-3" data-source="aws" data-buzz="hot">
+        <div class="svg-diagram-wrap" aria-label="AWS AIエージェント3層構成図">
+          <svg viewBox="0 0 840 165" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="250" height="140" rx="12" fill="#182234" stroke="#ff9900" stroke-width="1.5"/>
+            <text x="133" y="40" text-anchor="middle" fill="#ff9900" font-size="14" font-weight="700">1. AWS Context (GA)</text>
+            <text x="133" y="65" text-anchor="middle" fill="#e6edf7" font-size="12">共有ナレッジグラフ &amp; MCP</text>
+            <text x="133" y="90" text-anchor="middle" fill="#93a3bc" font-size="11">S3 / Glue / Redshift / Aurora</text>
+            <text x="133" y="108" text-anchor="middle" fill="#93a3bc" font-size="11">Salesforce / Drive を移動せず参照</text>
+            <text x="133" y="134" text-anchor="middle" fill="#60a5fa" font-size="11" font-weight="600">→ 業務の意味・ルールを統一</text>
+
+            <path d="M 264 82 L 290 82" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="295" y="12" width="250" height="140" rx="12" fill="#182234" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="420" y="40" text-anchor="middle" fill="#60a5fa" font-size="14" font-weight="700">2. Amazon Ergo</text>
+            <text x="420" y="65" text-anchor="middle" fill="#e6edf7" font-size="12">オープンウェイト推論モデル</text>
+            <text x="420" y="90" text-anchor="middle" fill="#93a3bc" font-size="11">1.1T MoE（55B Active）</text>
+            <text x="420" y="108" text-anchor="middle" fill="#93a3bc" font-size="11">1Mコンテキスト / HF・Ollama対応</text>
+            <text x="420" y="134" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">→ 高速・低コストな自律推論</text>
+
+            <path d="M 551 82 L 577 82" stroke="#60a5fa" stroke-width="2"/>
+
+            <rect x="582" y="12" width="250" height="140" rx="12" fill="#182234" stroke="#10b981" stroke-width="1.5"/>
+            <text x="707" y="40" text-anchor="middle" fill="#10b981" font-size="14" font-weight="700">3. AWS Greenlight</text>
+            <text x="707" y="65" text-anchor="middle" fill="#e6edf7" font-size="12">自動推論ガードレール</text>
+            <text x="707" y="90" text-anchor="middle" fill="#93a3bc" font-size="11">自然言語ルール → Cedar/Dogwood</text>
+            <text x="707" y="108" text-anchor="middle" fill="#93a3bc" font-size="11">不正なツール実行を数学的に遮断</text>
+            <text x="707" y="134" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="600">→ 決定論的な安全性を保証</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="meta-left">
+              <span class="source-tag src-aws">AWS News Blog</span>
+              <span class="pub-date">公開日: 2026年12月上旬（re:Invent 2026 フォローアップ）</span>
+            </div>
+            <div class="meta-right">
+              <span class="buzz-badge buzz-hot">🔥 超話題</span>
+            </div>
+          </div>
+          <h3>AWS Context (GA)・Amazon Ergo（1.1T MoE）・AWS Greenlight ＆ Aurora DSQL ナノ秒 PITR</h3>
+          <div class="summary-box">
+            <div class="summary-box-title">3行まとめ</div>
+            <ul>
+              <li>MCP 経由で複数エージェントに業務ナレッジを共有する「AWS Context」が一般提供（GA）を開始。</li>
+              <li>総パラメータ 1.1T（アクティブ 55B）・1Mコンテキストのオープンウェイトモデル「Amazon Ergo」を Bedrock・Hugging Face・Ollama 等で公開。</li>
+              <li>自動推論でツール呼び出しを数学的に検証する「AWS Greenlight」や、Aurora DSQL のナノ秒単位 PITR（最大35日）も登場。</li>
+            </ul>
+          </div>
+          <div class="section-grid">
+            <div class="detail-block">
+              <h4>技術的なポイント・何が新しいのか</h4>
+              <p>
+                AWS Greenlight は確率的な LLM ガードレールとは異なり、自然言語の制約を Cedar / Dogwood のような決定論的ポリシー言語へ変換して数学的に抜け穴を検証します。AWS Context は S3・Glue・Snowflake・Salesforce をデータ移動なしで MCP ツールとして公開できます。
+              </p>
+            </div>
+            <div class="detail-block">
+              <h4>エンジニア・実務への影響</h4>
+              <p>
+                エージェントごとに RAG やプロンプトが乱立する「RAG 分断問題」を AWS Context で一本化できます。また Aurora DSQL に PITR が入ったことで、分散SQLの本番採用ハードルが大幅に下がりました。
+              </p>
+            </div>
+          </div>
+          <div class="social-box">
+            <div class="social-header">
+              <span class="social-title">💬 X・コミュニティの反応と盛り上がり</span>
+              <div class="metric-pills">
+                <span class="metric-pill">𝕏 / HN で Ergo 1.1T MoE に驚愕</span>
+                <span class="metric-pill">Reddit r/aws・r/ML で活発議論</span>
+                <span class="metric-pill">Zenn / DevelopersIO 解説多数</span>
+              </div>
+            </div>
+            <p class="social-body">
+              <strong>好意的な声:</strong> 「Amazon が 1.1T 規模のオープンウェイトを Hugging Face や Ollama にまで出してきたのは予想外」「Greenlight の自動推論による決定論的ガードレールは、従来の LLM 監視より本質的」とエンジニアから高く評価。<br />
+              <strong>注目点:</strong> Claude Code や Kiro など外部エージェントからも AWS Context を MCP 経由で繋げるオープンな設計が、日本の技術ブログ（Zenn・クラスメソッド等）でも大きく取り上げられています。
+            </p>
+          </div>
+          <div class="card-footer">
+            <div class="footer-links">
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHIyWHTlsjEXW_OrfVeD7SgUBwarDYF1jMRmyAeFL5OyBtaH3niu9mgFllQzZSP_eKTJZXxPI-eQaUbtsK2pXB6oNCguFrAhEQEVhEkz56yGC126QkfUA==" target="_blank" rel="noopener">🔗 AWS News Blog まとめ ↗</a>
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGTofKgV6GrB4vE-7uA8pUlxtbBI-UqKmGihryofanKKJ11dOV-55eR9__NtrAirgVym0otCzkmfW2scgyeX8LZ4IeF9RbCShEiox7SnCjlXGBL5z0mEIqAozN0ipd128uMBbnPjjHhF2spU8v8kB4KAXettSn4hpyBsKX1BIwO_LuDQYjvq5Zb11PY" target="_blank" rel="noopener">🗄️ Aurora DSQL PITR ↗</a>
+            </div>
+            <a class="x-btn" href="https://x.com/search?q=%22Amazon%20Ergo%22%20OR%20%22AWS%20Context%22%20OR%20%22AWS%20Greenlight%22&src=typed_query&f=top" target="_blank" rel="noopener">𝕏 で反応を見る ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 4 -->
+      <article class="card" id="art-4" data-source="azure" data-buzz="hot">
+        <div class="svg-diagram-wrap" aria-label="Azure ポスト量子ハイブリッドTLS構成図">
+          <svg viewBox="0 0 840 145" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="22" width="180" height="100" rx="12" fill="#182234" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="102" y="56" text-anchor="middle" fill="#e6edf7" font-size="13" font-weight="700">Client (TLS 1.3)</text>
+            <text x="102" y="80" text-anchor="middle" fill="#93a3bc" font-size="11">ClientHello (+約1.2KB)</text>
+            <text x="102" y="100" text-anchor="middle" fill="#60a5fa" font-size="11">X25519 + ML-KEM-768</text>
+
+            <line x1="196" y1="72" x2="292" y2="72" stroke="#00a4ef" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="244" y="60" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="600">Hybrid PQC</text>
+
+            <rect x="298" y="14" width="250" height="116" rx="12" fill="#182234" stroke="#00a4ef" stroke-width="1.5"/>
+            <text x="423" y="42" text-anchor="middle" fill="#00a4ef" font-size="14" font-weight="700">Azure Front End</text>
+            <text x="423" y="66" text-anchor="middle" fill="#e6edf7" font-size="11.5">App Service / Functions / Front Door</text>
+            <text x="423" y="88" text-anchor="middle" fill="#10b981" font-size="11">✓ アプリ改修なしで自動有効化</text>
+            <text x="423" y="108" text-anchor="middle" fill="#93a3bc" font-size="11">CPU増 &lt;1% / 遅延増 3〜6%</text>
+
+            <line x1="552" y1="72" x2="612" y2="72" stroke="#ef4444" stroke-width="2"/>
+
+            <rect x="616" y="18" width="212" height="108" rx="12" fill="#2a161b" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="722" y="44" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="700">⚠ 緊急セキュリティ対応</text>
+            <text x="722" y="68" text-anchor="middle" fill="#e6edf7" font-size="11">NemesIIS (CVE-2026-142748)</text>
+            <text x="722" y="88" text-anchor="middle" fill="#e6edf7" font-size="11">IIS 脆弱性 (CVE-2026-105519)</text>
+            <text x="722" y="108" text-anchor="middle" fill="#fcd34d" font-size="10.5">CISA KEV登録・WAF＆即時パッチ必須</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="meta-left">
+              <span class="source-tag src-azure">Microsoft Azure Blog</span>
+              <span class="pub-date">公開日: 2026年12月上旬</span>
+            </div>
+            <div class="meta-right">
+              <span class="buzz-badge buzz-hot">🔥 緊急・超話題</span>
+            </div>
+          </div>
+          <h3>Azure のポスト量子ハイブリッドTLS自動展開 ＆ IIS/ASP.NET 緊急脆弱性「NemesIIS」対策</h3>
+          <div class="summary-box">
+            <div class="summary-box-title">3行まとめ</div>
+            <ul>
+              <li>Azure App Service / Functions / Front Door / Key Vault で耐量子ハイブリッドTLS鍵交換（<code>X25519MLKEM768</code>）のロールアウトが開始。</li>
+              <li>ASP.NET（.NET Framework）の認証前 RCE 脆弱性「NemesIIS」（CVE-2026-142748）および IIS 脆弱性（CVE-2026-105519）に対し定例外パッチと Azure WAF ルールを公開。</li>
+              <li>最低60分稼働目標・1時間以内の中断なら課金ゼロの「Azure Compute Spot Plus（Preview）」も発表。</li>
+            </ul>
+          </div>
+          <div class="section-grid">
+            <div class="detail-block">
+              <h4>技術的なポイント・何が新しいのか</h4>
+              <p>
+                <code>X25519MLKEM768</code> は既存の楕円曲線と NIST 標準 ML-KEM-768 を併用し、将来の量子計算機による「今収集して後で復号」攻撃を防ぎます。CPU オーバーヘッドは1%未満・遅延増は3〜6%と実用的ですが、ClientHello が約 1.2KB 増える点に注意が必要です。
+              </p>
+            </div>
+            <div class="detail-block">
+              <h4>エンジニア・実務への影響</h4>
+              <p>
+                NemesIIS は CISA の悪用済み脆弱性カタログ（KEV）にも登録され実攻撃が確認済みです。IIS / .NET Framework 運用チームは最優先でパッチ適用と WAF 保護、侵害痕跡のハンティングを行う必要があります。
+              </p>
+            </div>
+          </div>
+          <div class="social-box">
+            <div class="social-header">
+              <span class="social-title">💬 X・コミュニティの反応と盛り上がり</span>
+              <div class="metric-pills">
+                <span class="metric-pill">CISA KEV 登録・実攻撃確認</span>
+                <span class="metric-pill">Reddit r/cybersecurity / r/netsec 騒然</span>
+                <span class="metric-pill">HN で PQC パケットサイズ議論</span>
+              </div>
+            </div>
+            <p class="social-body">
+              <strong>セキュリティ界隈の反応:</strong> NemesIIS は侵入後すぐにクラウド環境（AWS/Azure内部）へ横展開する攻撃事例が報告され、X や <code>r/cybersecurity</code>・MSP界隈で緊急パッチ対応の報告が相次いでいます。<br />
+              <strong>インフラ界隈の反応:</strong> Azure の PQC TLS 展開については HN 等で「ClientHello が単一パケットを超えることで、古いファイアウォールやミドルボックスが通信を落とすエッジケースに注意すべき」という実践的な知見が共有されています。
+            </p>
+          </div>
+          <div class="card-footer">
+            <div class="footer-links">
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHTRNN_iZh4-dZ9ioRYYwW5PkbD0mwkMSRlN1uQzV-fQZBvkdUZ-03JbdVZLuYl093TMFJaAQZUO8dC85cWK3p7FpsaN1XoxZJ_wP3XUvPxfMi1DH0e30fi2hopP9rDMudqPzJeqGgqBO_S3lrq9Er1xtS08KByvf5h_TixgckyvduKS9c2a7QH3juQJ7mpGhn0U5wUxVKEvfo1saRYoyCa-tTb6w26Fu5EL9VRHtl-MKsnVAgxEAZ8DdVR2AdsRaV8czGY4hQ==" target="_blank" rel="noopener">🔗 Azure セキュリティ公式記事 ↗</a>
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE5FO8-cOYyBWctm-bJiQONgTBXzt6Q_QUDBN5quhmNUAH3iWY_NkTujHSLBir7_TgktqNTOigem-IVixPeYEizxMjCnBwh4GV3-y3J1XfmI2lkbt4RxwQY1ET9Yd6PxKoEO-oQAl2kLZRYgu1SNQj6NAmiJ0tiD_RcPuNM36A6rCYHjRUHFlnT0IZLBroa1ZTMkD72egaYA1BREREXxHn79-zx6hWXPAC9slUrSS-r" target="_blank" rel="noopener">⚡ Spot Plus / Ebsv6 詳細 ↗</a>
+            </div>
+            <a class="x-btn" href="https://x.com/search?q=NemesIIS%20OR%20%22CVE-2026-142748%22%20OR%20X25519MLKEM768&src=typed_query&f=top" target="_blank" rel="noopener">𝕏 で反応を見る ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 5 -->
+      <article class="card" id="art-5" data-source="cloudflare" data-buzz="warm">
+        <div class="media-wrap">
+          <img src="https://blog.cloudflare.com/_emdash/api/media/file/01M9G45WW6AWW56079SED65BX9.01M9G45XFPASRBAWM1V9Q9PE3X.png" alt="Cloudflare Artifacts 4000万Gitリポジトリ 公式記事画像" loading="lazy" onerror="this.closest('.media-wrap').style.display='none'" />
+          <span class="media-caption">出典: Cloudflare Blog 公式記事</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="meta-left">
+              <span class="source-tag src-cloudflare">Cloudflare Blog</span>
+              <span class="pub-date">公開日: 2026-12-10</span>
+            </div>
+            <div class="meta-right">
+              <span class="buzz-badge buzz-warm">⚡ 注目</span>
+            </div>
+          </div>
+          <h3>Cloudflare Artifacts GA：3ヶ月で4,000万Gitリポジトリへスケールさせた設計と TypeScript 書き換え</h3>
+          <div class="summary-box">
+            <div class="summary-box-title">3行まとめ</div>
+            <ul>
+              <li>Cloudflare Artifacts が無料枠を含めて GA 到達。AIエージェント需要により90日で約5倍の4,000万Gitリポジトリ（1日最大75万作成）へ急成長。</li>
+              <li>巨大モノレポ前提の従来型Gitホスティングとは逆に、「1リポジトリ = 1 Durable Object + 組み込みSQLite」で完全分離。</li>
+              <li>Git エンジンを Zig/WebAssembly から TypeScript（<code>gitty-js</code>）へ書き換え、ストリーム処理徹底で 128MB メモリ制限内に収めた知見を公開。</li>
+            </ul>
+          </div>
+          <div class="section-grid">
+            <div class="detail-block">
+              <h4>技術的なポイント・何が新しいのか</h4>
+              <p>
+                AIコーディングエージェントが生むリポジトリは中央値 120KB と極小かつ短命で、月間15億オペレーションを発生させます。Durable Object のシングルスレッド直列化により外部ロック機構を不要にし、アイドル時コストゼロと即時作成を両立しています。
+              </p>
+            </div>
+            <div class="detail-block">
+              <h4>エンジニア・実務への影響</h4>
+              <p>
+                「ネイティブ/Wasm だから省メモリ」とは限らず、エンドツーエンドのストリーミング設計こそが本質という実例として非常に示唆に富みます。エージェントのセッション単位リポジトリ基盤としても無料枠からすぐ試せます。
+              </p>
+            </div>
+          </div>
+          <div class="social-box">
+            <div class="social-header">
+              <span class="social-title">💬 X・コミュニティの反応と盛り上がり</span>
+              <div class="metric-pills">
+                <span class="metric-pill">Reddit r/CloudFlare で活発議論</span>
+                <span class="metric-pill">TLDR / daily.dev / はてブ拡散</span>
+                <span class="metric-pill">月15億ops・日75万作成が話題</span>
+              </div>
+            </div>
+            <p class="social-body">
+              <strong>エンジニアの反応:</strong> 「AIエージェントの普及が Git ホスティングの前提（人間向け巨大モノレポ → エージェント向け数千万の超小型リポ）を根底から書き換えている」「4,000万個の SQLite 付き Durable Object を無料枠まで提供する技術力がすごい」と設計面への称賛が集まっています。
+            </p>
+          </div>
+          <div class="card-footer">
+            <div class="footer-links">
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHPT4cvMDS1VvFPhjtaOtF0H-NNWvsFTjfDPoSEKhI6ZMu7Wsr48ElcbY-0JJ5hIJG_aVRHsQ0mXtpN58MtWOdieRZZWGfNCkry7ZCbGcu4q38q5pu6vGyes9QSUrk8WnIJ55xGGeM2lT7PgJgUYmrWfdYyCqqoxqM=" target="_blank" rel="noopener">🔗 Cloudflare Blog 公式記事 ↗</a>
+            </div>
+            <a class="x-btn" href="https://x.com/search?q=%22Cloudflare%22%20%2240%20million%22%20Git&src=typed_query&f=top" target="_blank" rel="noopener">𝕏 で反応を見る ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 6 -->
+      <article class="card" id="art-6" data-source="cloudflare" data-buzz="warm">
+        <div class="media-wrap">
+          <img src="https://blog.cloudflare.com/_emdash/api/media/file/01M9G40R3CVPVX3JY7KCBWCBQR.01M9G40REJA8PAYZ22WVT622KK.png" alt="Cloudflare Cloud Workload Security 公式記事画像" loading="lazy" onerror="this.closest('.media-wrap').style.display='none'" />
+          <span class="media-caption">出典: Cloudflare Blog — Cloud Workload Security 公式記事</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="meta-left">
+              <span class="source-tag src-cloudflare">Cloudflare Blog</span>
+              <span class="pub-date">公開日: 2026-12-10</span>
+            </div>
+            <div class="meta-right">
+              <span class="buzz-badge buzz-warm">⚡ 注目</span>
+            </div>
+          </div>
+          <h3>Cloud Workload Security（Beta）：AWS・GCP・Cloudflare への危険な変更をAPI段階で事前遮断</h3>
+          <div class="summary-box">
+            <div class="summary-box-title">3行まとめ</div>
+            <ul>
+              <li>買収した Kivera の技術を統合し、マルチクラウドの設定ミスを本番適用前にブロックする「Cloud Workload Security」のベータ版を公開。</li>
+              <li>顧客環境内にローカルプロキシを配置し、CLI・Terraform・SDK・CI/CD からのクラウド API 呼び出しを Rego ポリシーでインライン検査。</li>
+              <li>Cloudflare Zero Trust（無料枠含む）からダッシュボードでポリシー管理可能。</li>
+            </ul>
+          </div>
+          <div class="section-grid">
+            <div class="detail-block">
+              <h4>技術的なポイント・何が新しいのか</h4>
+              <p>
+                事後検知（CSPM）ではなく、クラウドプロバイダへ届く直前の API リクエスト層をローカルプロキシで中継・検査する「Preventive Control」方式です。生ログやクレデンシャルを外部 SaaS に丸投げせず自社環境内で処理できる設計が特徴です。
+              </p>
+            </div>
+            <div class="detail-block">
+              <h4>エンジニア・実務への影響</h4>
+              <p>
+                Terraform だけでなく手動 CLI や自律エージェントからのインフラ変更も API 層で一網打尽にチェックできるため、S3/R2 誤公開や過剰な IAM 権限付与を防ぐ強力な安全網になります。
+              </p>
+            </div>
+          </div>
+          <div class="social-box">
+            <div class="social-header">
+              <span class="social-title">💬 X・コミュニティの反応と盛り上がり</span>
+              <div class="metric-pills">
+                <span class="metric-pill">Reddit / SRE・セキュリティ界隈で好評価</span>
+                <span class="metric-pill">ローカルプロキシ設計に安心感</span>
+              </div>
+            </div>
+            <p class="social-body">
+              <strong>好意的な声:</strong> 「従来の CSPM は設定ミスが本番に出てから大量のアラートが鳴るだけだった。API 呼び出し元で止めるシフトレフトは現実的」「プロキシが自社環境内で動くのでデータ主権の観点でも導入しやすい」と評価されています。
+            </p>
+          </div>
+          <div class="card-footer">
+            <div class="footer-links">
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXbFyqBUqV9wIdi7exY0e--ByEU9T4_gJd1Jo8eM2-DBwGSJYcSEcQ_gSg9CEok3IO094ETxksBeIm85OGrCuIw4idg4JtyNjviEBaGUrpxsokglHkdZ0uwPWRnSP9y2tWbYsz6Och6dIL2aPe_HL8pa3-6akl" target="_blank" rel="noopener">🔗 Cloud Workload Security 公式記事 ↗</a>
+            </div>
+            <a class="x-btn" href="https://x.com/search?q=%22Cloud%20Workload%20Security%22%20Cloudflare&src=typed_query&f=top" target="_blank" rel="noopener">𝕏 で反応を見る ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 7 -->
+      <article class="card" id="art-7" data-source="github" data-buzz="warm">
+        <div class="media-wrap">
+          <img src="https://blog.github.com/media/changelog/github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/header.png" alt="GitHub Desktop 4.0 公式ヘッダー画像" loading="lazy" onerror="this.closest('.media-wrap').style.display='none'" />
+          <span class="media-caption">出典: GitHub Blog — GitHub Desktop 4.0 公式記事</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="meta-left">
+              <span class="source-tag src-github">GitHub Blog / Changelog</span>
+              <span class="pub-date">公開日: 2026-12-08 〜 12-10</span>
+            </div>
+            <div class="meta-right">
+              <span class="buzz-badge buzz-warm">⚡ 注目</span>
+            </div>
+          </div>
+          <h3>GitHub Desktop 4.0（4年半ぶりのメジャー更新）＆ Copilot 画像生成 GA・Actions ログ保護</h3>
+          <div class="summary-box">
+            <div class="summary-box-title">3行まとめ</div>
+            <ul>
+              <li>12月10日に GitHub Desktop 4.0 を公開。アカウント別のコミット作成者自動切替と、Copilot が差分を複数コミットに論理分割する機能を搭載。</li>
+              <li>VS Code・CLI・クラウドの Copilot で画像生成（GPT Image 2.5 Flare）が GA。IDE から離れず README 図解や UI モックを作成可能に。</li>
+              <li>Actions ログのシークレットスキャンが GA となり、パブリックリポジトリの <code>pull_request_target</code> デフォルトブロックも開始。</li>
+            </ul>
+          </div>
+          <div class="section-grid">
+            <div class="detail-block">
+              <h4>技術的なポイント・何が新しいのか</h4>
+              <p>
+                Desktop 4.0 は個人アカウントと業務アカウントの混在による「別メールでの誤コミット」をリポジトリ単位の自動マッピングで解消します。Copilot-assisted commits は AI コーディングで膨らんだ差分を意味のある粒度に自動グループ化してくれます。
+              </p>
+            </div>
+            <div class="detail-block">
+              <h4>エンジニア・実務への影響</h4>
+              <p>
+                Git の履歴整理が大幅に楽になる一方、Copilot 画像生成は通常チャットとは別枠の「AI Credits」を消費するため、チーム導入時は組織ポリシーでの制御や利用量監視がポイントです。
+              </p>
+            </div>
+          </div>
+          <div class="social-box">
+            <div class="social-header">
+              <span class="social-title">💬 X・コミュニティの反応と盛り上がり</span>
+              <div class="metric-pills">
+                <span class="metric-pill">𝕏 / 窓の杜（Impress）等で話題</span>
+                <span class="metric-pill">HN / Reddit で AI Credits 課金議論</span>
+              </div>
+            </div>
+            <p class="social-body">
+              <strong>好意的な声:</strong> 4年半ぶりの Desktop メジャー更新に「個人用と仕事用の Git email ミスからようやく解放される」「Copilot のコミット自動分割が地味に神機能」と喜びの声が多数。<br />
+              <strong>懸念・ツッコミ:</strong> Copilot 画像生成については HN・Reddit で「便利だが AI Credits を別枠消費するので、チャットで何度も修正していると意外とクレジットが溶けそう」と課金面を警戒する声が上がっています。
+            </p>
+          </div>
+          <div class="card-footer">
+            <div class="footer-links">
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGZlOJ7yoo0CqWYmc3zmVYVcnOdMV7TOI3v31rOyp_KyKAmFdYgHyynL7_nDEnpZQKg6-AHuB2ruO9wSxq2waosT3TeXmzgE5R4lnkg4fi5b9g2lHVRcFuXfz5_OArYgWHpHHnE_mJqQQSceETSFV5Ito3c9CaFLN4mM01GahrOSYKuu4VNSZChL20bYu84_l86BaCGJY0GbDut7EuNdDFeGsb__w2EHwP5_3r-qA==" target="_blank" rel="noopener">🔗 GitHub Desktop 4.0 公式 ↗</a>
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG95H6Fp-qyvaOPRYbCPnYKbqIWGfR0SDMb8hLbnPRKfa9KqHY8TZpzD4Sy6n3Rk8SecVkDu1H96Zh-ocRbBqeRrGzmg3n3apaoxvfjeREH8OHUk5H-WHwfMj6zfIVg6uTh-Y6rBHVV2I2oBXvdrT-LnWdGRwHfYOh5dbI7xTc=" target="_blank" rel="noopener">🖼️ Copilot 画像生成 GA ↗</a>
+            </div>
+            <a class="x-btn" href="https://x.com/search?q=%22GitHub%20Desktop%204.0%22%20OR%20%22GPT%20Image%202.5%20Flare%22&src=typed_query&f=top" target="_blank" rel="noopener">𝕏 で反応を見る ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 8 -->
+      <article class="card" id="art-8" data-source="ai" data-buzz="hot">
+        <div class="svg-diagram-wrap" aria-label="OpenAI・Anthropic 耐量子暗号移行ロードマップ図">
+          <svg viewBox="0 0 840 140" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="18" width="235" height="104" rx="12" fill="#182234" stroke="#10b981" stroke-width="1.5"/>
+            <text x="129" y="45" text-anchor="middle" fill="#10b981" font-size="13" font-weight="700">12/2 ビッグテック9社声明</text>
+            <text x="129" y="70" text-anchor="middle" fill="#e6edf7" font-size="11">Amazon / Apple / Google / MS</text>
+            <text x="129" y="88" text-anchor="middle" fill="#e6edf7" font-size="11">Meta / Cloudflare / OpenAI / Anthropic</text>
+            <text x="129" y="108" text-anchor="middle" fill="#93a3bc" font-size="10.5">米政府 PQC 移行加速を支持</text>
+
+            <line x1="252" y1="70" x2="294" y2="70" stroke="#60a5fa" stroke-width="2"/>
+
+            <rect x="298" y="18" width="244" height="104" rx="12" fill="#2a161b" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="420" y="45" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">12/5 OpenAI × Anthropic 共同開示</text>
+            <text x="420" y="70" text-anchor="middle" fill="#e6edf7" font-size="11">未公開フロンティアモデルの検証中に</text>
+            <text x="420" y="88" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="600">現行暗号の数学的弱点を独自発見</text>
+            <text x="420" y="108" text-anchor="middle" fill="#10b981" font-size="10.5">※ NIST PQC 標準自体は安全と明言</text>
+
+            <line x1="546" y1="70" x2="588" y2="70" stroke="#60a5fa" stroke-width="2"/>
+
+            <rect x="592" y="18" width="236" height="104" rx="12" fill="#182234" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="710" y="45" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700">2027年前半 移行目標</text>
+            <text x="710" y="70" text-anchor="middle" fill="#e6edf7" font-size="11">両社システムを PQC へ前倒し移行</text>
+            <text x="710" y="90" text-anchor="middle" fill="#93a3bc" font-size="10.5">12/10-11: Anthropic RSI論文 &amp;</text>
+            <text x="710" y="108" text-anchor="middle" fill="#93a3bc" font-size="10.5">Model 7 アライメントリスク更新も公開</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="meta-left">
+              <span class="source-tag src-ai">OpenAI / Anthropic Official</span>
+              <span class="pub-date">公開日: 2026-12-05 〜 12-11</span>
+            </div>
+            <div class="meta-right">
+              <span class="buzz-badge buzz-hot">🔥 超話題（今週最大級）</span>
+            </div>
+          </div>
+          <h3>OpenAI・Anthropic の耐量子暗号移行共同声明 ＆ Anthropic「Model 7」リスク更新・RSI 論文</h3>
+          <div class="summary-box">
+            <div class="summary-box-title">3行まとめ</div>
+            <ul>
+              <li>12月2日のビッグテック9社声明に続き、12月5日に OpenAI・Anthropic が「未公開モデルのテストで現行暗号の数学的弱点を発見した」と共同発表。</li>
+              <li>両社とも NIST 標準の耐量子暗号（PQC）は安全と明言しつつ、自社システムの移行期限を 2027年前半へ大幅に前倒し。</li>
+              <li>Anthropic は本日（12月11日）内部モデル「Model 7」の評価に基づくアライメントリスク更新、12月10日には再帰的自己改善（RSI）の経済論文を公開。</li>
+            </ul>
+          </div>
+          <div class="section-grid">
+            <div class="detail-block">
+              <h4>技術的なポイント・何が新しいのか</h4>
+              <p>
+                悪用防止のため発見の詳細な数学的手法は非公開とされていますが、AIモデルが純粋数学・数論の領域で暗号の安全マージンを削る水準に達しつつあることを示唆しています。なお Cloudflare も別途ブログで「現行の PQC 標準自体は安全」と技術補足しています。
+              </p>
+            </div>
+            <div class="detail-block">
+              <h4>エンジニア・実務への影響</h4>
+              <p>
+                HTTPS や銀行・ブロックチェーンが即座に破られるわけではないものの、「Store now, decrypt later」対策を含め 2027年前半を目安に TLS・鍵交換の PQC ハイブリッド移行計画を前倒しする動きが業界標準になりつつあります。
+              </p>
+            </div>
+          </div>
+          <div class="social-box">
+            <div class="social-header">
+              <span class="social-title">💬 X・コミュニティの反応と盛り上がり</span>
+              <div class="metric-pills">
+                <span class="metric-pill">HN 1,200+ pts・数百コメント</span>
+                <span class="metric-pill">𝕏 公開1時間で数十万 views</span>
+                <span class="metric-pill">Reddit r/cybersecurity・r/LocalLLaMA 激論</span>
+              </div>
+            </div>
+            <p class="social-body">
+              <strong>大反響の中身:</strong> Anthropic の初期ポストが1時間で数十万インプレッションを突破し、Cloudflare の Matthew Prince CEO もブリーフィングを受けた旨を発信するなど X 全体が騒然。<br />
+              <strong>議論の焦点:</strong> HN（1,200+ pts）では詳細非公開ゆえに楕円曲線の離散対数問題（DLP）最適化ではないかとの技術推測が飛び交い、「冷静な前倒し警告」と評価する声と「詳細を出さずに不安を煽っている」とする懐疑論の両面で白熱しています。
+            </p>
+          </div>
+          <div class="card-footer">
+            <div class="footer-links">
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIcZ7MmepT-z6C2hWMuPUlFzi_e1IqFHp4-OcSEPqS8piReBjzSlpiZzEpGtjrvDVbACDi9Who3QBV0ssxvJEJIQFHFEMOCZQDCPOrFHfLk8Wp4_wkow_Ge1uqTb8vr-5lvkR6cZ_dFbwXWNgSdR6vIxktYOo3Cr0pCpcQ" target="_blank" rel="noopener">🔗 OpenAI 共同声明 ↗</a>
+              <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEssiSaOiTBsrGPk1FP0qEnVJNa7SZ6aEiLV0r_mgq7tIOIgTL917ZekH3J25ZBdf4OFGsbEt4N8aTXQZeMTGY-4IR8lKJxXZVWkAmxnCvtQj_2x6WPSsrhIYz98tZkkM7M2k9rP0Yhqofag-ibO25hCW01iw==" target="_blank" rel="noopener">🛡️ Anthropic Risk Update ↗</a>
+            </div>
+            <a class="x-btn" href="https://x.com/search?q=(OpenAI%20Anthropic)%20(cryptography%20OR%20post-quantum)&src=typed_query&f=top" target="_blank" rel="noopener">𝕏 で反応を見る ↗</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="page-footer">
+      Generated automatically by <strong>Daily Official Tech Digest</strong> • 2026-12-11 (Asia/Tokyo) • 一次情報＋コミュニティ反響ダイジェスト
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('article.card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all') {
+            card.classList.remove('hidden');
+          } else if (filter === 'hot') {
+            card.classList.toggle('hidden', card.dataset.buzz !== 'hot');
+          } else {
+            card.classList.toggle('hidden', card.dataset.source !== filter);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
