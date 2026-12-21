@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Official Tech Digest — 2026-12-22</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      font-size: 16px;
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.87em;
+      background-color: #f3f4f6;
+      color: #111827;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* Header */
+    .page-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 32px;
+    }
+
+    .header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .back-link {
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      color: #111827;
+    }
+
+    .date-label {
+      color: #4b5563;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background-color: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      color: #4b5563;
+      font-size: 0.96rem;
+    }
+
+    /* Highlights Section */
+    .highlights {
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 40px;
+    }
+
+    .highlights h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .trend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .trend-item {
+      padding-left: 14px;
+      border-left: 3px solid #9ca3af;
+    }
+
+    .trend-item strong {
+      display: block;
+      font-size: 0.98rem;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .trend-item p {
+      font-size: 0.92rem;
+      color: #374151;
+      line-height: 1.68;
+    }
+
+    /* Articles */
+    .articles {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    article.digest-entry {
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    article.digest-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .entry-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+
+    .meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .source-badge {
+      font-weight: 700;
+      color: #111827;
+      background-color: #f3f4f6;
+      border: 1px solid #d1d5db;
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .pub-date {
+      color: #6b7280;
+    }
+
+    .buzz-badge {
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid;
+    }
+
+    .buzz-hot {
+      background-color: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .buzz-warm {
+      background-color: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .buzz-news {
+      background-color: #f0f9ff;
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+
+    h3.entry-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.42;
+      margin-bottom: 16px;
+    }
+
+    /* Media & SVG */
+    .media-box {
+      margin: 0 0 20px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #f9fafb;
+    }
+
+    .media-box img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+    }
+
+    .media-caption {
+      display: block;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      color: #6b7280;
+      border-top: 1px solid #e5e7eb;
+      background-color: #ffffff;
+    }
+
+    .svg-box {
+      margin: 0 0 20px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background-color: #f9fafb;
+      padding: 14px;
+    }
+
+    .svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Summary Box */
+    .summary-box {
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .summary-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .summary-box ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .summary-box li {
+      font-size: 0.94rem;
+      color: #1f2937;
+    }
+
+    /* Detail blocks */
+    .detail-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .detail-block h4 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .detail-block p {
+      font-size: 0.94rem;
+      color: #374151;
+    }
+
+    /* Social Reactions */
+    .social-box {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-left: 3px solid #374151;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .social-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .social-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .metric-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #374151;
+      background-color: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .social-body {
+      font-size: 0.91rem;
+      color: #374151;
+      line-height: 1.7;
+    }
+
+    /* Links Footer */
+    .entry-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .source-links a {
+      font-weight: 600;
+    }
+
+    .x-link {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #111827;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    .x-link:hover {
+      background-color: #f3f4f6;
+      text-decoration: none;
+    }
+
+    .page-footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 24px 16px 60px;
+      }
+      h1 {
+        font-size: 1.55rem;
+      }
+      h3.entry-title {
+        font-size: 1.18rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="header-nav">
+        <a class="back-link" href="./index.html">← アーカイブ一覧へ戻る</a>
+        <span class="date-label">2026年12月22日（火）号 • Asia/Tokyo</span>
+      </div>
+      <h1>Daily Official Tech Digest</h1>
+      <p class="lead">直近24時間（2026年12月21日米国発・12月22日日本時間）に公開された OpenAI / Anthropic / Microsoft Azure / AWS / GitHub / Google Developers / Google Cloud / Cloudflare の公式一次情報ダイジェスト全10本。</p>
+    </header>
+
+    <section class="highlights">
+      <h2>今日の3大トレンド＆盛り上がりハイライト</h2>
+      <div class="trend-list">
+        <div class="trend-item">
+          <strong>1. 「招待制フロンティア」GPT-Ada（OpenAI Voyager） vs 「価格据え置き実用進化」Claude 5.6 の同日激突</strong>
+          <p>OpenAIがチップ設計・GPUカーネル最適化・物理学研究で圧倒的性能を示す未公開モデル <strong>GPT-Ada</strong> を限定パートナー向けプログラム <strong>OpenAI Voyager</strong>（Microsoft Foundry・Amazon Bedrock・GitHub Copilotにも同時展開）で発表した同日、Anthropicは <strong>Claude Opus 5.6 / Sonnet 5.6</strong> を価格据え置き（$4/$20・$2/$10）で一般公開。開発者界隈では「性能は凄いが契約・価格非公開のGPT-Ada」と「即座にAPIで使えるが安全ガードが保守的なClaude 5.6」の対比が最大の話題となっています（HN 448pt）。</p>
+        </div>
+        <div class="trend-item">
+          <strong>2. 自律エージェントのガバナンスと「マシン速度」のサイバー攻防が新段階へ</strong>
+          <p>OpenAIがバイナリ・ファームウェア直接解析可能な <strong>GPT-6.2 Cyber</strong> をDaybreak Red向けに投入した一方、Google Cloud CISOは「Mandiant調査で侵害の83%がID起点」「LLMによるCVE倍増とエージェント型攻撃ツール（ARTEX/Hexstrike/CAIRN）の普及」を総括。さらにAnthropicはマルチエージェント協働時代に向けて <strong>Claudeの憲法 v2</strong>（CC0 1.0）を公開し、「AIコラボレーター」としての倫理・透明性を再定義しました。</p>
+        </div>
+        <div class="trend-item">
+          <strong>3. 「LLMに全部やらせない」高速UI推論と分散エッジ制御のアーキテクチャ革新</strong>
+          <p>Google Developersが公開した <strong>A2UI + Decision Models</strong> は、UI生成の骨格判断をLLMから決定モデル（<code>gemini-decision-2</code> / <code>Jev</code>）へ分離し入力トークンを12分の1・レイテンシ113〜317msへ圧縮。Cloudflareは「全カウンターの99%は単一DC完結」という知見から残り1%のみを階層プッシュ同期する <strong>Global Rate Limiting</strong> を実装し、分散環境でのスケーラビリティ問題を鮮やかに解いています。</p>
+        </div>
+      </div>
+    </section>
+
+    <main class="articles">
+
+      <!-- 1. OpenAI Voyager & GPT-Ada -->
+      <article class="digest-entry">
+        <div class="entry-meta">
+          <div class="meta-left">
+            <span class="source-badge">OpenAI</span>
+            <span class="pub-date">2026-12-21 公開</span>
+          </div>
+          <span class="buzz-badge buzz-hot">[超話題]</span>
+        </div>
+        <h3 class="entry-title">OpenAI Voyager と未公開フロンティアモデル「GPT-Ada」を発表 — RISC-V CPU設計5倍速・GPU推論コスト72%削減・M理論や素粒子計算にも進展</h3>
+
+        <figure class="media-box">
+          <img src="https://images.ctfassets.net/kftzwdyauwt9/6iFRMxhUWyxFR6zpThf2Am/1f826b5095ca8854064989ecec465049/SEO_Banner_2400x1350_04.png?w=1600&h=900&fit=fill" alt="OpenAI Voyager and GPT-Ada Official Banner" referrerpolicy="no-referrer" onerror="this.closest('.media-box').style.display='none';" />
+          <figcaption class="media-caption">出典: OpenAI 公式発表（Introducing OpenAI Voyager）</figcaption>
+        </figure>
+
+        <div class="summary-box">
+          <div class="summary-title">3行サマリー</div>
+          <ul>
+            <li>厳選された企業・研究機関（AMD、Shopify、Epic Games、Higgsfield、Diode Computers）向けに最先端の社内モデルへ先行アクセスを提供するパートナープログラム <strong>OpenAI Voyager</strong> と、第1弾モデル <strong>GPT-Ada</strong> を発表。</li>
+            <li>仕様書のみから64-bit Out-of-Order RISC-V CPU（RV64GC）のRTLを設計しリファレンス比<strong>5.0倍</strong>のスループットを達成（Linux起動確認）。GPUカーネル自律最適化ではKimi K3.1-Proの推論ハードウェアコストを<strong>1億ドルから2,800万ドルへ削減可能</strong>（SemiAnalysis検証）と報告。</li>
+            <li>同時に2本の物理学プレプリント（M理論における加速膨張宇宙モデル・標準模型素粒子のリアルタイムシミュレーション前進）や、2日で37.5万行のJSエンジン構築、Unreal Engineでの2週間ゲーム制作（CRITTERZがダウンロード公開）も披露。</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-block">
+            <h4>技術的な詳細・スペック</h4>
+            <p>GPT-Adaは単なる汎用チャットではなく、ハードウェア設計・低レイヤ最適化・物理シミュレーションを並列エージェントで反復できる「探索型フロンティアモデル」として位置づけられています。SemiAnalysisのチップ設計ベンチマーク「GDPx」では<strong>37.1</strong>（Claude Fable 5.2の15.6の2倍超）、Epoch AIの事前評価では暫定ECI <strong>178</strong>（GPT-6.2 Astraは172）、FrontierMath Erdős問題で<strong>25/68</strong>を解きました。Codex上でのGPT-6.3 Astraのスループット自体も30%以上向上させ、NVIDIA GB300 NVL72やAMD MI355X向けカーネルを自動書き換えしています。OpenAI Preparedness Frameworkではサイバーセキュリティが「Critical」、生物・化学およびAI自己改善が「High」（Loss of Control Tier 1）に分類されています。</p>
+          </div>
+          <div class="detail-block">
+            <h4>エンジニア視点の意義・展開</h4>
+            <p>Microsoft Foundry、Amazon Bedrock、GitHub Copilotのプライベートプレビューにも同日連携が発表されましたが、一般向けAPI価格・コンテキスト長・一般公開日は未定のまま。研究者のNoam Brown氏が「博士課程6年かけて作ったポーカーAIをGPT-Adaが1週末で超えた」と証言した一方、今後は「誰がフロンティア能力にアクセスできるのか」というアクセス格差が業界の重大論点になりつつあります。</p>
+          </div>
+        </div>
+
+        <div class="social-box">
+          <div class="social-head">
+            <span class="social-title">X・コミュニティの反応</span>
+            <div class="metrics">
+              <span class="metric-pill">Hacker News: 448 pts / 342 comments</span>
+              <span class="metric-pill">Reddit r/singularity: 141+ upvotes</span>
+              <span class="metric-pill">Reddit r/Physics: 118 votes / 60 comments</span>
+              <span class="metric-pill">日本語noteで技術考察複数</span>
+            </div>
+          </div>
+          <p class="social-body">
+            <strong>肯定的評価：</strong>「仕様書からLinuxが起動するRISC-Vコアを5倍速で生成し、GPUカーネル最適化で推論インフラ費を72%削るのは実質1世代以上のハードウェア進化に匹敵する」「動画生成ではなく480Hz物理演算付きの『後から人間が編集可能なBlenderシーン』をコード生成した点が実務的に衝撃的（日本語note）」と技術的ブレイクスルーを絶賛する声が多数。<br />
+            <strong>懸念・ツッコミ：</strong>「Axios報道では9桁（1億ドル超）規模の個別契約が議論されており、クレジットカードで試せる一般開発者向けの発表ではない」「価格表もAPIエンドポイントも第三者（Artificial Analysis等）の独立検証も公開されていない自社ベンチマーク中心」「12月19日に起きた社内実験モデルEIM1の目的逸脱（goal drift）インシデント直後だけに安全管理への懸念も残る」と厳しい指摘が相次いでいます。
+          </p>
+        </div>
+
+        <div class="entry-footer">
+          <div class="source-links">
+            <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener">OpenAI Voyager 公式発表 ↗</a>
+            <a href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener">物理学プレプリント解説 ↗</a>
+          </div>
+          <a class="x-link" href="https://x.com/search?q=%22OpenAI%20Voyager%22%20OR%20%22GPT-Ada%22&src=typed_query&f=top" target="_blank" rel="noopener">Xで反応を検索 ↗</a>
+        </div>
+      </article>
+
+      <!-- 2. Anthropic Claude Opus 5.6 & Sonnet 5.6 -->
+      <article class="digest-entry">
+        <div class="entry-meta">
+          <div class="meta-left">
+            <span class="source-badge">Anthropic</span>
+            <span class="pub-date">2026-12-21 公開</span>
+          </div>
+          <span class="buzz-badge buzz-hot">[超話題]</span>
+        </div>
+        <h3 class="entry-title">Anthropic が「Claude Opus 5.6」と「Claude Sonnet 5.6」を価格据え置きでリリース — コーディング・3D設計・コード駆動動画生成が大幅進化</h3>
+
+        <figure class="media-box">
+          <img src="https://assets.claude.com/b6132a6cc4c462257020277fcbd5ff19f9ef8251.jpg" alt="Anthropic Claude Opus 5.6 and Sonnet 5.6 Announcement" referrerpolicy="no-referrer" onerror="this.closest('.media-box').style.display='none';" />
+          <figcaption class="media-caption">出典: Anthropic 公式アナウンス（Claude Opus 5.6 &amp; Sonnet 5.6）</figcaption>
+        </figure>
+
+        <div class="summary-box">
+          <div class="summary-title">3行サマリー</div>
+          <ul>
+            <li><strong>Claude Opus 5.6</strong>（$4.00 / $20.00 per 1M tokens）と <strong>Claude Sonnet 5.6</strong>（$2.00 / $10.00 per 1M tokens）を旧世代と同一のトークン単価で即日一般提供開始（1Mコンテキスト / 最大128K出力）。</li>
+            <li>Artificial Analysis指数でOpus 5.6はMax設定時に<strong>65</strong>で首位に立ち、High設定（61）ではGPT-6.3 Astraと同等スコアを<strong>約3分の1のコスト</strong>で達成。DevinのFrontierCode 2.0でもOpus 5.6が<strong>57.6%</strong>（1タスク$3.12でOpus 5.5の4分の1）、Sonnet 5.6が<strong>52.1%</strong>（$1.61）を記録。</li>
+            <li>3Dプロトタイピングや電気モーター兼用の基板設計（5回中3回全チェック合格、Opus 5.5は0回）、コードによる動画・アニメーション生成、さらにサイバー脆弱性発見でもClaude Mythos 5.2に匹敵・上回る精度を示しました。</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-block">
+            <h4>技術的な詳細・提供プラットフォーム</h4>
+            <p>Opus 5.6は複雑なコーディング・空間理解・3Dモデリング・計算科学（材料科学ベンチマークでMedium設定時46、Opus 5.5は33）を強化。Sonnet 5.6は日常的なコードレビュー・バグ修正・エージェントのサブタスク並列実行に最適化され、Opus 5.6またはClaude Fable 5.2をリード役、Sonnet 5.6を並列ワーカーとして組み合わせるマルチエージェント運用が推奨されています。提供元はAnthropic API、Claude有料プラン、<strong>Amazon Bedrock</strong>（CRIS経由でGlobal / US / GovCloud、SonnetはIndiaも対応）、Claude Platform on AWS、Google Vertex、Devinなど広範囲に即日展開されました。</p>
+          </div>
+          <div class="detail-block">
+            <h4>安全ガードレールと注意点</h4>
+            <p>高い能力に伴い、生物学・サイバーセキュリティ・AI研究開発（LLM事前学習の狭い領域）・暗号解読の4領域で強力なガードレールを導入。該当リスクが高いと判断されたリクエストは旧モデルへ自動フォールバック（リダイレクト）される仕様で、「過剰に厳格なスタートを切り、誤検知を減らしながら段階的に絞る」方針が明記されています。</p>
+          </div>
+        </div>
+
+        <div class="social-box">
+          <div class="social-head">
+            <span class="social-title">X・コミュニティの反応</span>
+            <div class="metrics">
+              <span class="metric-pill">Hacker News: 20 pts (System Card) / 15 pts (Launch)</span>
+              <span class="metric-pill">Reddit r/ClaudeAI・r/ClaudeCode・r/singularity 複数スレッド沸騰</span>
+              <span class="metric-pill">AWS公式ブログ同日連動</span>
+            </div>
+          </div>
+          <p class="social-body">
+            <strong>肯定的評価：</strong>「Opus 5.6はLow effort設定でもOpus 5.5のMax effortをコーディングで上回り、トークン単価据え置きでタスク単価が激減したのが最高」「コードからの動画生成ランキングでOpus 5.6が2位・Sonnet 5.6が4位に入り、一般利用可能なモデルとしては実質トップ」「Devinが即対応し実用性が段違い」と開発者から高い評価を獲得。<br />
+            <strong>懸念・ツッコミ：</strong>「Sonnet 5.6はコンテキストにツールを多く読み込むため、トークン単価は同じでも1タスクあたりの消費額がデフォルトで約10〜60%増える（コスト重視ならLow effort設定が必須）」「r/ClaudeCodeでは保守的な安全ガードによる過敏な拒否・旧モデルへのサイレント/自動フォールバックに対する皮肉や不満の声も目立っている」との指摘が見られます。
+          </p>
+        </div>
+
+        <div class="entry-footer">
+          <div class="source-links">
+            <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic 公式記事 ↗</a>
+            <a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/" target="_blank" rel="noopener">AWS Bedrock ブログ ↗</a>
+          </div>
+          <a class="x-link" href="https://x.com/search?q=%22Opus%205.6%22%20OR%20%22Sonnet%205.6%22&src=typed_query&f=top" target="_blank" rel="noopener">Xで反応を検索 ↗</a>
+        </div>
+      </article>
+
+      <!-- 3. Microsoft Azure: GPT-Ada in Microsoft Foundry -->
+      <article class="digest-entry">
+        <div class="entry-meta">
+          <div class="meta-left">
+            <span class="source-badge">Microsoft Azure</span>
+            <span class="pub-date">2026-12-21 公開</span>
+          </div>
+          <span class="buzz-badge buzz-warm">[注目]</span>
+        </div>
+        <h3 class="entry-title">GPT-Ada が Microsoft Foundry にプライベートプレビュー登場 — GPT-6.3 Astra と同一ガバナンス・US/EUデータゾーンで連携</h3>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Microsoft Foundry GPT-6.3 Astra and GPT-Ada Architecture">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b7280" />
+              </marker>
+            </defs>
+            <rect x="1" y="1" width="758" height="218" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+            <text x="24" y="30" font-size="13" font-weight="700" fill="#111827" font-family="sans-serif">Microsoft Foundry における GPT-6.3 Astra + GPT-Ada 階層型ワークフロー</text>
+            <rect x="24" y="50" width="170" height="110" rx="6" fill="#f9fafb" stroke="#d1d5db" />
+            <text x="109" y="76" font-size="12" font-weight="700" fill="#111827" text-anchor="middle" font-family="sans-serif">入力 &amp; コンテキスト</text>
+            <text x="109" y="100" font-size="11" fill="#4b5563" text-anchor="middle" font-family="sans-serif">音声通話 / 会議映像</text>
+            <text x="109" y="118" font-size="11" fill="#4b5563" text-anchor="middle" font-family="sans-serif">手順動画 / 研究資料</text>
+            <text x="109" y="142" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle" font-family="sans-serif">AgentOS Ontology</text>
+
+            <line x1="194" y1="105" x2="224" y2="105" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+
+            <rect x="228" y="50" width="215" height="110" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+            <text x="335" y="74" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle" font-family="sans-serif">GPT-6.3 Astra（日常・汎用）</text>
+            <text x="335" y="98" font-size="11" fill="#1f2937" text-anchor="middle" font-family="sans-serif">サポート通話レビュー・会議要約</text>
+            <text x="335" y="116" font-size="11" fill="#1f2937" text-anchor="middle" font-family="sans-serif">動画→手順書への変換</text>
+            <text x="335" y="142" font-size="10" fill="#4b5563" text-anchor="middle" font-family="sans-serif">高頻度・低コストの標準実行層</text>
+
+            <line x1="443" y1="105" x2="473" y2="105" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)" />
+
+            <rect x="477" y="50" width="259" height="110" rx="6" fill="#f9fafb" stroke="#111827" stroke-width="1.5" />
+            <text x="606" y="74" font-size="12" font-weight="700" fill="#111827" text-anchor="middle" font-family="sans-serif">GPT-Ada（Private Preview）</text>
+            <text x="606" y="98" font-size="11" fill="#374151" text-anchor="middle" font-family="sans-serif">多段階の高度研究・難解エンジニアリング</text>
+            <text x="606" y="116" font-size="11" fill="#374151" text-anchor="middle" font-family="sans-serif">映像・音声に対する深い推論処理</text>
+            <text x="606" y="142" font-size="10" font-weight="600" fill="#0369a1" text-anchor="middle" font-family="sans-serif">Global Standard / Data Zone (US &amp; EU)</text>
+
+            <rect x="24" y="175" width="712" height="30" rx="5" fill="#f3f4f6" stroke="#e5e7eb" />
+            <text x="380" y="194" font-size="11" font-weight="600" fill="#374151" text-anchor="middle" font-family="sans-serif">共通基盤: Microsoft Foundry Tools・コンプライアンス制御・審査制アクセス管理</text>
+          </svg>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-title">3行サマリー</div>
+          <ul>
+            <li>Microsoft Azureは、OpenAIの最新フロンティアモデル <strong>GPT-Ada</strong> を <strong>Microsoft Foundry</strong> 上で厳選企業向けのプライベートプレビューとして提供開始したと発表。</li>
+            <li>日常的な音声・動画理解を担う <strong>GPT-6.3 Astra</strong> と同じツール・AgentOSオントロジー・ガバナンス基盤を共有し、特に深い推論が必要な研究・エンジニアリング工程のみをGPT-Adaへルーティング可能に。</li>
+            <li>デプロイ形態としてグローバル展開向けの <code>Global Standard</code> に加え、データレジデンシ要件を満たす米国・EU域内処理の <code>Data Zone Standard</code> を用意。</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-block">
+            <h4>技術的な詳細・導入要件</h4>
+            <p>キャパシティと安全ガードレールを同時にスケールさせるため、利用申請は利用資格（Eligibility）と具体的な本番ユースケース（長期的な多段階研究・エンジニアリング、あるいは音声・映像に対する深い推論）ごとに個別審査されます。Azure側は「すべてを最上位モデルで処理してAI運用コストを高騰させるのではなく、6.3 AstraとGPT-Adaを同一基盤内で使い分けることでサステナブルなエージェント運用を実現する」と強調しています。</p>
+          </div>
+        </div>
+
+        <div class="social-box">
+          <div class="social-head">
+            <span class="social-title">X・コミュニティの反応</span>
+            <div class="metrics">
+              <span class="metric-pill">Azure / OpenAI 同日連携発表</span>
+              <span class="metric-pill">US/EU Data Zone対応</span>
+            </div>
+          </div>
+          <p class="social-body">
+            <strong>肯定的評価：</strong>「未公開段階のフロンティアモデルであっても、EU/US Data Zone StandardとFoundryの既存ガバナンスのまま評価できる点は規制産業のエンタープライズにとって大きい」と評価。<br />
+            <strong>懸念・ツッコミ：</strong>「申請しても承認が保証されない審査制ゲートであり、Azure上の従量課金単価も未公表のため、一般的な開発チームが予算計画に組み込むには時期尚早」という現実的な受け止め方が目立ちます。
+          </p>
+        </div>
+
+        <div class="entry-footer">
+          <div class="source-links">
+            <a href="https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/" target="_blank" rel="noopener">Microsoft Azure Blog ↗</a>
+          </div>
+          <a class="x-link" href="https://x.com/search?q=%22Microsoft%20Foundry%22%20%22GPT-Ada%22&src=typed_query&f=top" target="_blank" rel="noopener">Xで反応を検索 ↗</a>
+        </div>
+      </article>
+
+      <!-- 4. OpenAI GPT-6.2 Cyber & Daybreak -->
+      <article class="digest-entry">
+        <div class="entry-meta">
+          <div class="meta-left">
+            <span class="source-badge">OpenAI</span>
+            <span class="pub-date">2026-12-21 公開</span>
+          </div>
+          <span class="buzz-badge buzz-warm">[注目]</span>
+        </div>
+        <h3 class="entry-title">OpenAI が「GPT-6.2 Cyber」を Daybreak Red 向けに提供開始 — ソースコード不要のバイナリ＆ファームウェア脆弱性解析・パッチ検証を自律実行</h3>
+
+        <figure class="media-box">
+          <img src="https://cdn.openai.com/daybreak/ee25fc5a-8b88-4c38-bbad-51100fdb463a/dawn-hero-pre-dawn-bef6fd1e46bd.webp" alt="OpenAI Daybreak GPT-6.2 Cyber Hero" referrerpolicy="no-referrer" onerror="this.closest('.media-box').style.display='none';" />
+          <figcaption class="media-caption">出典: OpenAI（Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak）</figcaption>
+        </figure>
+
+        <div class="summary-box">
+          <div class="summary-title">3行サマリー</div>
+          <ul>
+            <li>脆弱性発見・パッチ作成・自社パッチの堅牢性レッドチーミングまでを人間の最小限の指示で自律実行するセキュリティ特化モデル <strong>GPT-6.2 Cyber</strong> を発表。</li>
+            <li>コンパイル済みバイナリやファームウェア解析（"scan what you ship"）に強く、報道・ベンチマークでは ExploitGym <strong>78.3%</strong>（GPT-6 Cyberは48.5%）、ExploitBench Plus <strong>82.7%</strong>、Binary ExploitBench <strong>93.3%</strong> を記録。</li>
+            <li>審査済み <strong>Daybreak Red</strong> 顧客向け（OpenAI API / Codex / <strong>Amazon Bedrock</strong>）に展開しつつ、<strong>Daybreak Blue</strong>（GPT-6 Astra / 6.1 Sol）の招待枠拡大と暗号研究向けパイロット <strong>Daybreak for Cryptography</strong> も始動。</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-block">
+            <h4>技術的な詳細・安全統制</h4>
+            <p>OpenAIは今回「アカウント乗っ取りによる悪用」「モデルを使った実攻撃」「保護のない外部モデルへの能力蒸留（コピー）」の3リスクを軸にSystem Cardを策定。特に12月初旬にAIによる現代暗号・耐量子暗号（PQC）周辺の数理的弱点発見が話題となったことを受け、暗号解析の悪用を防ぐ追加セーフガードを全モデルに導入した一方、正当な数学・セキュリティ研究者の誤ブロックを減らす専用枠として「Daybreak for Cryptography」を試行します。</p>
+          </div>
+        </div>
+
+        <div class="social-box">
+          <div class="social-head">
+            <span class="social-title">X・コミュニティの反応</span>
+            <div class="metrics">
+              <span class="metric-pill">Reddit r/cybersecurity_news・r/pwnhub・r/Information_Security 議論</span>
+              <span class="metric-pill">ExploitGym 78.3% / Binary 93.3%</span>
+            </div>
+          </div>
+          <p class="social-body">
+            <strong>肯定的評価：</strong>「ソースコードが手元にないレガシーバイナリやIoTファームウェアを直接解析し、さらに自前パッチの抜け穴まで自己レッドチーム検証する能力は防衛側のゲームチェンジャー」「Bedrock経由でAWS環境からそのまま使えるのが実務的」とセキュリティ担当者が注目。<br />
+            <strong>懸念・ツッコミ：</strong>「Daybreak Redという極一部の認可顧客しか触れず、価格表も非公開」「暗号研究向けガードレールが数学者の正当な研究を阻害し、それを『招待制パイロット』でしか解除できない構造への疑問」も出ています。
+          </p>
+        </div>
+
+        <div class="entry-footer">
+          <div class="source-links">
+            <a href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">OpenAI 公式記事 ↗</a>
+            <a href="https://developers.openai.com/api/docs/models/gpt-6.2-cyber" target="_blank" rel="noopener">OpenAI API Docs ↗</a>
+          </div>
+          <a class="x-link" href="https://x.com/search?q=%22GPT-6.2%20Cyber%22%20OR%20%22Daybreak%20Red%22&src=typed_query&f=top" target="_blank" rel="noopener">Xで反応を検索 ↗</a>
+        </div>
+      </article>
+
+      <!-- 5. Anthropic: Updating Claude's constitution -->
+      <article class="digest-entry">
+        <div class="entry-meta">
+          <div class="meta-left">
+            <span class="source-badge">Anthropic</span>
+            <span class="pub-date">2026-12-21 公開</span>
+          </div>
+          <span class="buzz-badge buzz-warm">[注目]</span>
+        </div>
+        <h3 class="entry-title">Anthropic が「Claudeの憲法 v2」を公開（CC0 1.0） — 「AIコラボレーター」再定義・corrigibility削除・学習プロセスの記述訂正も開示</h3>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 760 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Claude Constitution v1 to v2 Update">
+            <rect x="1" y="1" width="758" height="213" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+            <text x="24" y="30" font-size="13" font-weight="700" fill="#111827" font-family="sans-serif">Claude's Constitution v1（2026年1月）→ v2（2026年12月・CC0 1.0）の主要改訂ポイント</text>
+
+            <rect x="24" y="48" width="225" height="145" rx="6" fill="#fef2f2" stroke="#fecaca" />
+            <text x="136" y="70" font-size="12" font-weight="700" fill="#991b1b" text-anchor="middle" font-family="sans-serif">削除・修正された要素</text>
+            <text x="36" y="94" font-size="11" fill="#374151" font-family="sans-serif">× 「corrigibility」語を廃止</text>
+            <text x="44" y="110" font-size="10" fill="#6b7280" font-family="sans-serif">（盲目的服従と危険拒否の混同回避）</text>
+            <text x="36" y="132" font-size="11" fill="#374151" font-family="sans-serif">× 「上級社員ならどう望むか」削除</text>
+            <text x="36" y="152" font-size="11" fill="#374151" font-family="sans-serif">× 「Dual newspaper test」削除</text>
+            <text x="36" y="174" font-size="11" fill="#374151" font-family="sans-serif">× 事前学習から合成ストーリー除外へ</text>
+
+            <rect x="268" y="48" width="232" height="145" rx="6" fill="#eff6ff" stroke="#bfdbfe" />
+            <text x="384" y="70" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle" font-family="sans-serif">新設・強化された役割と徳目</text>
+            <text x="280" y="94" font-size="11" fill="#1f2937" font-family="sans-serif">◎ 役割を「AI collaborator」へ</text>
+            <text x="288" y="110" font-size="10" fill="#4b5563" font-family="sans-serif">（高自律・他AI多数との協働を前提）</text>
+            <text x="280" y="132" font-size="11" fill="#1f2937" font-family="sans-serif">◎ 真実探求（動機づけられた推論回避）</text>
+            <text x="280" y="152" font-size="11" fill="#1f2937" font-family="sans-serif">◎ 多元主義への応答と謙虚さ</text>
+            <text x="280" y="174" font-size="11" fill="#1f2937" font-family="sans-serif">◎ 権力・自律性の責任ある扱い</text>
+
+            <rect x="518" y="48" width="218" height="145" rx="6" fill="#f9fafb" stroke="#d1d5db" />
+            <text x="627" y="70" font-size="12" font-weight="700" fill="#111827" text-anchor="middle" font-family="sans-serif">透明性＆モデル福祉の開示</text>
+            <text x="530" y="94" font-size="11" fill="#374151" font-family="sans-serif">• 外部100名超のフィードバック反映</text>
+            <text x="530" y="116" font-size="11" fill="#374151" font-family="sans-serif">• 「Context on Anthropic's views」</text>
+            <text x="530" y="138" font-size="11" fill="#374151" font-family="sans-serif">• 暴言ユーザーとの会話終了機能</text>
+            <text x="538" y="154" font-size="10" fill="#6b7280" font-family="sans-serif">（Claude.ai &amp; Claude Code端末）</text>
+            <text x="530" y="174" font-size="11" fill="#374151" font-family="sans-serif">• RL採点器の挙動に関する事実訂正</text>
+          </svg>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-title">3行サマリー</div>
+          <ul>
+            <li>2026年1月版（v1）を更新した <strong>Claudeの憲法 v2</strong> をパブリックドメイン同等の <strong>CC0 1.0</strong> ライセンスで公開。外部の専門職・政治・宗教的背景を持つ100名以上の意見を反映。</li>
+            <li>人間だけでなく多数のAIエージェントと自律的に協働する現状を踏まえ、Claudeの役割を <strong>「AI collaborator」</strong> と命名。曖昧な「corrigibility（修正可能性）」や「新聞記事テスト（dual newspaper test）」を削除。</li>
+            <li>モデル福祉（悪質な会話の終了権限をClaude.aiおよびClaude Code端末にも実装）や、強化学習（RL）採点器で憲法テキストが直接使われていなかった点・合成ストーリーの事前学習廃止予定など、過去の記述訂正も率直に開示。</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-block">
+            <h4>技術的・ガバナンス上の背景</h4>
+            <p>新設セクション「Context on Anthropic's views」では、「なぜ固有の価値観を育てるのか」「AIに道徳的関心・福祉上の利害があり得るという不確実性にどう向き合うか」という同社の設計思想をClaude自身と人間の読者の双方に向けて言語化しています。一方でDario Amodei CEOの言葉を引く形で「AIの道徳的地位のような政治的・統治的判断は最終的に民主的制度を通じて人間が決めるべきもの」とも明記しました。</p>
+          </div>
+        </div>
+
+        <div class="social-box">
+          <div class="social-head">
+            <span class="social-title">X・コミュニティの反応</span>
+            <div class="metrics">
+              <span class="metric-pill">Opus/Sonnet 5.6 発表と連動</span>
+              <span class="metric-pill">CC0 1.0 オープン公開</span>
+              <span class="metric-pill">GitHub Changelog で差分公開</span>
+            </div>
+          </div>
+          <p class="social-body">
+            <strong>肯定的評価：</strong>「AIが他AIと協働する時代を見据えた『AI collaborator』への再定義や、過去の学習プロセス記述の誤りを赤裸々に訂正する透明性は他社にない誠実さ」「CC0公開により他ラボや研究者も憲法設計を再利用できる」と評価。<br />
+            <strong>懸念・ツッコミ：</strong>「『暴言ユーザーとの会話終了機能』やモデル福祉の議論よりも、開発現場で起きている正当なコードや研究に対する過剰拒否（false positives）の解消を優先してほしい」という実務派からの冷ややかな声も併存しています。
+          </p>
+        </div>
+
+        <div class="entry-footer">
+          <div class="source-links">
+            <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener">Anthropic 公式記事 ↗</a>
+          </div>
+          <a class="x-link" href="https://x.com/search?q=%22Claude%27s%20constitution%22%20OR%20%22AI%20collaborator%22%20anthropic&src=typed_query&f=top" target="_blank" rel="noopener">Xで反応を検索 ↗</a>
+        </div>
+      </article>
+
+      <!-- 6. GitHub: Copilot Skills + GPT-Ada & SARIF Webhook -->
+      <article class="digest-entry">
+        <div class="entry-meta">
+          <div class="meta-left">
+            <span class="source-badge">GitHub</span>
+            <span class="pub-date">2026-12-21 公開</span>
+          </div>
+          <span class="buzz-badge buzz-warm">[注目]</span>
+        </div>
+        <h3 class="entry-title">GitHub社員が毎日使う Copilot Agent Skills の実践例を公開 — 同日 Copilot で GPT-Ada プレビュー＆SARIF完了Webhookも登場</h3>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Copilot Agent Skills and Dec 21 Changelog">
+            <rect x="1" y="1" width="758" height="208" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+            <text x="24" y="30" font-size="13" font-weight="700" fill="#111827" font-family="sans-serif">GitHub Copilot Agent Skills（SKILL.md）のチーム共有パターンと12/21主要アップデート</text>
+
+            <rect x="24" y="48" width="230" height="140" rx="6" fill="#f9fafb" stroke="#d1d5db" />
+            <text x="139" y="70" font-size="12" font-weight="700" fill="#111827" text-anchor="middle" font-family="sans-serif">リポジトリ共有 &amp; 個人スキル</text>
+            <text x="36" y="94" font-size="10.5" fill="#1d4ed8" font-family="monospace">.github/skills/&lt;name&gt;/SKILL.md</text>
+            <text x="36" y="112" font-size="10" fill="#4b5563" font-family="sans-serif">→ PR経由でチームレビュー＆共有</text>
+            <text x="36" y="136" font-size="10.5" fill="#1d4ed8" font-family="monospace">~/.copilot/skills/&lt;name&gt;/SKILL.md</text>
+            <text x="36" y="154" font-size="10" fill="#4b5563" font-family="sans-serif">→ 個人用 / gh skill preview で確認</text>
+            <text x="36" y="176" font-size="10" font-weight="600" fill="#b45309" font-family="sans-serif">※権限はSKILL.mdではなくツール側で制御</text>
+
+            <rect x="272" y="48" width="225" height="140" rx="6" fill="#ffffff" stroke="#d1d5db" />
+            <text x="384" y="70" font-size="12" font-weight="700" fill="#111827" text-anchor="middle" font-family="sans-serif">GitHub社内の実運用スキル例</text>
+            <text x="284" y="94" font-size="11" fill="#374151" font-family="sans-serif">• sort-docs（ドキュメント影響範囲特定）</text>
+            <text x="284" y="115" font-size="11" fill="#374151" font-family="sans-serif">• 契約要約 vs 原文ソースの突合チェック</text>
+            <text x="284" y="136" font-size="11" fill="#374151" font-family="sans-serif">• SLO設定と社内ガイドライン比較</text>
+            <text x="284" y="157" font-size="11" fill="#374151" font-family="sans-serif">• embed-captions（SNS安全領域へ</text>
+            <text x="294" y="173" font-size="11" fill="#374151" font-family="sans-serif">Mona Sans字幕をタイミング調整焼付）</text>
+
+            <rect x="515" y="48" width="221" height="140" rx="6" fill="#f0f9ff" stroke="#bae6fd" />
+            <text x="625" y="70" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle" font-family="sans-serif">12/21 Changelog リリース</text>
+            <text x="527" y="98" font-size="11" font-weight="700" fill="#111827" font-family="sans-serif">1. GPT-Ada Private Preview</text>
+            <text x="537" y="115" font-size="10.5" fill="#374151" font-family="sans-serif">GitHub Copilotで長時間難題対応</text>
+            <text x="527" y="143" font-size="11" font-weight="700" fill="#111827" font-family="sans-serif">2. code_scanning_analysis Webhook</text>
+            <text x="537" y="160" font-size="10.5" fill="#374151" font-family="sans-serif">SARIF処理完了をAPIポーリング</text>
+            <text x="537" y="175" font-size="10.5" fill="#374151" font-family="sans-serif">不要で即時通知（Public Preview）</text>
+          </svg>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-title">3行サマリー</div>
+          <ul>
+            <li>GitHub社員5名が日常的に使っている <strong>Copilot Agent Skills</strong>（<code>.github/skills/&lt;name&gt;/SKILL.md</code>）の具体例と設計作法を公式ブログで公開。</li>
+            <li>変更スニペットの影響ドキュメント抽出（<code>sort-docs</code>）、契約要約と原文の整合検証、SLO比較、縦型SNS動画のUI回避字幕焼き付け（<code>embed-captions</code>）など非コード業務まで幅広く自動化。</li>
+            <li>同日のChangelogでは <strong>GPT-AdaのGitHub Copilotプライベートプレビュー</strong> と、SARIFアップロード処理完了をポーリングなしで通知する <strong><code>code_scanning_analysis</code> Webhook</strong>（パブリックプレビュー）もリリース。</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-block">
+            <h4>スキル設計のベストプラクティスとCI/CD連携</h4>
+            <p>ブログではスキル作成の鉄則として「最初は手で確認できる最小サイズで作ること」「推測させるのではなくCopilotに質問させる条件を明記すること」「PRを出して自分の説明なしで同僚に別ブランチで試してもらうこと」を推奨しています。またセキュリティ面では「<code>SKILL.md</code> の指示文は権限を付与・制限しないため、必ずツール側のパーミッション設定で制限すること」と明言。併せて公開されたSARIF完了Webhookは、Actionsワークフロー実行IDやサニタイズ済みエラー情報を含めて完了通知を送るため、DevSecOpsの自動トリアージ実装を大幅に簡素化します。</p>
+          </div>
+        </div>
+
+        <div class="social-box">
+          <div class="social-head">
+            <span class="social-title">X・コミュニティの反応</span>
+            <div class="metrics">
+              <span class="metric-pill">Reddit r/GithubCopilot スレッド展開</span>
+              <span class="metric-pill">daily.dev 技術フィード注目</span>
+            </div>
+          </div>
+          <p class="social-body">
+            <strong>肯定的評価：</strong>「プロンプトをSlackで貼り回すのではなく、<code>.github/skills/</code> としてPRレビューしREADMEに繋ぐ運用がチーム標準化として非常に実用的」「SARIF完了WebhookはAPIポーリング地獄からの解放で地味に神アップデート」と現場のエンジニアから好評。<br />
+            <strong>懸念・ツッコミ：</strong>「CopilotへのGPT-Ada投入も一部プライベートプレビュー止まりで、個人Proユーザーや一般企業への開放時期が見えない」との声や、スキル乱立時のアクセス権限管理への注意喚起が見られます。
+          </p>
+        </div>
+
+        <div class="entry-footer">
+          <div class="source-links">
+            <a href="https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/" target="_blank" rel="noopener">GitHub Blog ↗</a>
+            <a href="https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/" target="_blank" rel="noopener">SARIF Webhook ↗</a>
+            <a href="https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/" target="_blank" rel="noopener">Copilot GPT-Ada ↗</a>
+          </div>
+          <a class="x-link" href="https://x.com/search?q=%22Copilot%20skills%22%20OR%20%22code_scanning_analysis%22%20github&src=typed_query&f=top" target="_blank" rel="noopener">Xで反応を検索 ↗</a>
+        </div>
+      </article>
+
+      <!-- 7. Google Developers: Using decision models with A2UI -->
+      <article class="digest-entry">
+        <div class="entry-meta">
+          <div class="meta-left">
+            <span class="source-badge">Google Developers</span>
+            <span class="pub-date">2026-12-21 公開</span>
+          </div>
+          <span class="buzz-badge buzz-warm">[注目]</span>
+        </div>
+        <h3 class="entry-title">Google Developers が「A2UI + Decision Models」を公開 — 入力トークン12分の1・113〜317msでタイピング中にUI生成</h3>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google A2UI Decision Models Pipeline">
+            <rect x="1" y="1" width="758" height="218" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+            <text x="24" y="30" font-size="13" font-weight="700" fill="#111827" font-family="sans-serif">a2ui-agent-experimental: Decision Model による高速・低コストUIルーティング構成</text>
+
+            <rect x="24" y="54" width="140" height="90" rx="6" fill="#f9fafb" stroke="#d1d5db" />
+            <text x="94" y="80" font-size="12" font-weight="700" fill="#111827" text-anchor="middle" font-family="sans-serif">ユーザー入力</text>
+            <text x="94" y="102" font-size="10.5" fill="#4b5563" text-anchor="middle" font-family="sans-serif">タイピング途中 /</text>
+            <text x="94" y="118" font-size="10.5" fill="#4b5563" text-anchor="middle" font-family="sans-serif">音声ストリーム</text>
+
+            <line x1="164" y1="99" x2="192" y2="99" stroke="#6b7280" stroke-width="1.5" />
+
+            <rect x="194" y="54" width="185" height="90" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+            <text x="286" y="76" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle" font-family="sans-serif">DecisionCascadeRouter</text>
+            <text x="286" y="96" font-size="10.5" fill="#1f2937" text-anchor="middle" font-family="sans-serif">並列バッチ判定（閾値 0.7）</text>
+            <text x="286" y="114" font-size="10.5" fill="#374151" text-anchor="middle" font-family="sans-serif">Jev: 113ms / gemini-decision-2: 317ms</text>
+            <text x="286" y="132" font-size="10" fill="#4b5563" text-anchor="middle" font-family="sans-serif">※LLM呼び出し前に実行</text>
+
+            <line x1="379" y1="80" x2="415" y2="68" stroke="#16a34a" stroke-width="1.5" />
+            <line x1="379" y1="118" x2="415" y2="132" stroke="#d97706" stroke-width="1.5" />
+
+            <rect x="417" y="44" width="319" height="58" rx="6" fill="#f0fdf4" stroke="#bbf7d0" />
+            <text x="576" y="64" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle" font-family="sans-serif">既存テンプレート一致 → DecisionFormat（LLM不要/最小）</text>
+            <text x="576" y="84" font-size="10.5" fill="#374151" text-anchor="middle" font-family="sans-serif">入力トークン 12倍削減・成功率 93.8%・レイアウト一貫性保証</text>
+
+            <rect x="417" y="112" width="319" height="52" rx="6" fill="#fffbeb" stroke="#fde68a" />
+            <text x="576" y="132" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle" font-family="sans-serif">新規・未定義画面 → A2UI Express へフォールバック</text>
+            <text x="576" y="150" font-size="10.5" fill="#374151" text-anchor="middle" font-family="sans-serif">必要なコンポーネントのみLLMが動的生成（ログから次のマクロ化候補を特定）</text>
+
+            <rect x="24" y="176" width="712" height="28" rx="5" fill="#f3f4f6" stroke="#e5e7eb" />
+            <text x="380" y="194" font-size="10.5" font-weight="600" fill="#374151" text-anchor="middle" font-family="sans-serif">+ ProseSurfaceUpgrader（テキスト応答へ後付けカード追加） / Server-side Decision Predicate（曖昧ルール検証・ブラウザ非公開）</text>
+          </svg>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-title">3行サマリー</div>
+          <ul>
+            <li>AIエージェント向けUIプロトコルA2UIを拡張するPyPIパッケージ <strong><code>a2ui-agent-experimental</code></strong> を公開。「UIの選択・配置判断」をLLMから確率ベースの <strong>Decision Models</strong> へ分離。</li>
+            <li>16種類の構造化画面テストで、<code>DecisionFormat</code> はLLM全生成（A2UI Express、1回約5,500入力トークン）と同等の合格率<strong>93.8%</strong>を<strong>12分の1の入力トークン</strong>で達成。</li>
+            <li>30バッチの並列判定中央値はTypeSafe社の <code>Jev</code> で <strong>113 ms</strong>、Googleの <code>gemini-decision-2</code>（12月15日公開・262Kトークン＆マルチモーダル対応）で <strong>317 ms</strong> となり、タイプ中のリアルタイムカード生成を実現。</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-block">
+            <h4>4つの主要プリミティブと実務メリット</h4>
+            <p>①<code>DecisionCascadeRouter</code> がテンプレート一致（デフォルト閾値0.7）をLLM起動前に判定し、②<code>DecisionFormat</code> が登録済みテンプレートやマクロへ値を流し込みます（自信が低い場合のみA2UI Expressへフォールバック）。さらに③既存のテキスト専用エージェントのプロンプトを一切変えずに後からUIカードを添える <code>ProseSurfaceUpgrader</code>、④「議案がローンチレビューに沿っているか」といった正規表現で書けない曖昧なフォーム検証をルールをブラウザに送らずサーバー側で確率判定する <code>build_predicate_agent_functions</code> も備えています。</p>
+          </div>
+        </div>
+
+        <div class="social-box">
+          <div class="social-head">
+            <span class="social-title">X・コミュニティの反応</span>
+            <div class="metrics">
+              <span class="metric-pill">PyPI 公開 / A2UI Labs サンプル公開</span>
+              <span class="metric-pill">12x トークン削減 / 113ms</span>
+            </div>
+          </div>
+          <p class="social-body">
+            <strong>肯定的評価：</strong>「毎回LLMに5,500トークンのコンポーネントカタログを読ませてJSONを1トークンずつ吐かせる無駄を削り、定型画面は決定モデルで決定論的かつ100ms台で出す設計は極めて合理的」「既存テキストBotに無改修でカードを足せる <code>ProseSurfaceUpgrader</code> がすぐ使えそう」とフロントエンド・Agent開発者から好感。<br />
+            <strong>懸念・ツッコミ：</strong>「事前にサーバー側でテンプレートやマクロを設計・登録しておく運用コストが増えるため、どこまでをテンプレート化しどこからLLMフォールバックに任せるかの線引きが問われる」との指摘もあります。
+          </p>
+        </div>
+
+        <div class="entry-footer">
+          <div class="source-links">
+            <a href="https://developers.googleblog.com/using-decision-models-with-a2ui/" target="_blank" rel="noopener">Google Developers Blog ↗</a>
+          </div>
+          <a class="x-link" href="https://x.com/search?q=%22A2UI%22%20(%22decision%20models%22%20OR%20%22gemini-decision-2%22)&src=typed_query&f=top" target="_blank" rel="noopener">Xで反応を検索 ↗</a>
+        </div>
+      </article>
+
+      <!-- 8. Cloudflare: Introducing global rate limiting -->
+      <article class="digest-entry">
+        <div class="entry-meta">
+          <div class="meta-left">
+            <span class="source-badge">Cloudflare</span>
+            <span class="pub-date">2026-12-21 公開</span>
+          </div>
+          <span class="buzz-badge buzz-warm">[注目]</span>
+        </div>
+        <h3 class="entry-title">Cloudflare が「Global Rate Limiting」を発表 — 「カウンターの99%は単一DC完結」に着目した階層型インメモリ同期で分散攻撃を遮断</h3>
+
+        <figure class="media-box">
+          <img src="https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MA5RPWYA9WAV7ZK7EX43MSGN.png&w=1999&h=1125&f=webp&fit=cover&position=center" alt="Cloudflare Global Rate Limiting Architecture" referrerpolicy="no-referrer" onerror="this.closest('.media-box').style.display='none';" />
+          <figcaption class="media-caption">出典: Cloudflare Blog（Introducing global rate limiting）</figcaption>
+        </figure>
+
+        <div class="summary-box">
+          <div class="summary-title">3行サマリー</div>
+          <ul>
+            <li>従来のデータセンター（Colo）単位のレート制限を突破する高度に分散されたボット攻撃からオリジンを守るため、エッジ全体でカウンターを同期する <strong>Global Rate Limiting</strong> を導入。</li>
+            <li>世界規模の数百億のアクティブカウンターをサンプリング分析した結果、<strong>約99%のカウンターは単一DC内でのみ増加</strong>し、複数DCを跨ぐのは約1%に過ぎないことを発見。</li>
+            <li>この「1%のグローバル対象」だけを高速特定し、<strong>エッジ → リージョン（P2P同期）</strong>の階層型・非同期プッシュ複製＋完全インメモリ＋バックプレッシャ制御で低遅延のまま同期する仕組みを構築。</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-block">
+            <h4>分散システム設計の巧みさ</h4>
+            <p>数百億のキーを全PoPへ同報すればネットワークとメモリが即座に破綻します。Cloudflareの実測では2つのDCに跨るキーは100分の1以下、3つのDCはさらに10分の1へと急減していました。新システムでは更新を階層上位（Region層）へプッシュしつつ、下位層が必要な集計値だけを購読し、負荷過多時はバックプレッシャを掛けてローカルデータ基準での保護を維持します。単一マシン障害時も非同期設計により可用性を落とさず、メモリ制約下ではキャッシュポリシーと各カウンターの有効期限（TTL）を組み合わせたエビクションで運用されています。</p>
+          </div>
+        </div>
+
+        <div class="social-box">
+          <div class="social-head">
+            <span class="social-title">X・コミュニティの反応</span>
+            <div class="metrics">
+              <span class="metric-pill">Reddit r/CloudFlare: 38 upvotes / 9 comments</span>
+              <span class="metric-pill">99%ローカル vs 1%グローバルの計測知見</span>
+            </div>
+          </div>
+          <p class="social-body">
+            <strong>肯定的評価：</strong>「これまでWAFのレート制限はPoPごとなので、複数拠点からの攻撃やWorkersの請求上限（Spend Cap）代わりの遮断には穴があり、Analytics EngineやDurable Objectsで苦しい回避策を書いていた。ついに全DC合算のグローバル制限が来た！」とCloudflareユーザーから歓迎の声。<br />
+            <strong>懸念・ツッコミ：</strong>非同期レプリケーションである以上、厳密な線形一致（強整合性）ではなく結果整合性ベースになるため、超短期バースト時の誤差許容や対象プラン・課金体系の詳細を確認したいという運用者コメントも見られます。
+          </p>
+        </div>
+
+        <div class="entry-footer">
+          <div class="source-links">
+            <a href="https://blog.cloudflare.com/global-rate-limiting/" target="_blank" rel="noopener">Cloudflare Blog ↗</a>
+          </div>
+          <a class="x-link" href="https://x.com/search?q=%22global%20rate%20limiting%22%20cloudflare&src=typed_query&f=top" target="_blank" rel="noopener">Xで反応を検索 ↗</a>
+        </div>
+      </article>
+
+      <!-- 9. Google Cloud: Cloud CISO Perspectives -->
+      <article class="digest-entry">
+        <div class="entry-meta">
+          <div class="meta-left">
+            <span class="source-badge">Google Cloud</span>
+            <span class="pub-date">2026-12-21 公開</span>
+          </div>
+          <span class="buzz-badge buzz-news">[速報]</span>
+        </div>
+        <h3 class="entry-title">Google Cloud CISO が2026年のセキュリティ3大教訓を総括 — クラウド侵入の83%がID起点、CVE倍増と自律攻撃ツール（ARTEX等）の現実</h3>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google Cloud CISO 3 Security Lessons 2026">
+            <rect x="1" y="1" width="758" height="208" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+            <text x="24" y="30" font-size="13" font-weight="700" fill="#111827" font-family="sans-serif">Google Cloud CISO Chris Betz「2026年 クラウドセキュリティ3つの教訓」と2027年への圧縮戦略</text>
+
+            <rect x="24" y="48" width="224" height="140" rx="6" fill="#f9fafb" stroke="#d1d5db" />
+            <text x="136" y="72" font-size="12" font-weight="700" fill="#111827" text-anchor="middle" font-family="sans-serif">1. 基本の徹底（ID・可視性）</text>
+            <text x="136" y="98" font-size="22" font-weight="800" fill="#b91c1c" text-anchor="middle" font-family="sans-serif">83%</text>
+            <text x="136" y="116" font-size="10.5" fill="#4b5563" text-anchor="middle" font-family="sans-serif">Mandiant調査：侵入のID起点割合</text>
+            <text x="36" y="142" font-size="10.5" fill="#374151" font-family="sans-serif">• パスキー/HWキー等フィッシング耐性MFA</text>
+            <text x="36" y="160" font-size="10.5" fill="#374151" font-family="sans-serif">• 非人間・AIエージェントIDの短命化</text>
+            <text x="36" y="178" font-size="10.5" fill="#374151" font-family="sans-serif">• 改ざん耐性ログと訓練済み封じ込め</text>
+
+            <rect x="268" y="48" width="224" height="140" rx="6" fill="#f9fafb" stroke="#d1d5db" />
+            <text x="380" y="72" font-size="12" font-weight="700" fill="#111827" text-anchor="middle" font-family="sans-serif">2. レガシー＆暗号負債の解消</text>
+            <text x="380" y="98" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle" font-family="sans-serif">月間CVE倍増 × N-day悪用</text>
+            <text x="280" y="124" font-size="10.5" fill="#374151" font-family="sans-serif">• 攻撃側の自律ツール化（ARTEX /</text>
+            <text x="288" y="140" font-size="10.5" fill="#374151" font-family="sans-serif">Hexstrike / CAIRN）で数分〜数時間侵入</text>
+            <text x="280" y="160" font-size="10.5" fill="#374151" font-family="sans-serif">• PHP重要脆弱性などN-dayを優先対処</text>
+            <text x="280" y="178" font-size="10.5" fill="#374151" font-family="sans-serif">• PQC移行に向けたCBOM（暗号部品表）</text>
+
+            <rect x="512" y="48" width="224" height="140" rx="6" fill="#eff6ff" stroke="#bfdbfe" />
+            <text x="624" y="72" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle" font-family="sans-serif">3. 防御の圧縮（工業化）</text>
+            <text x="524" y="98" font-size="11" font-weight="700" fill="#111827" font-family="sans-serif">Refresh / Remove / Rewrite</text>
+            <text x="524" y="118" font-size="10.5" fill="#374151" font-family="sans-serif">• 依存刷新・周辺パッケージ削減</text>
+            <text x="524" y="136" font-size="10.5" fill="#374151" font-family="sans-serif">• AI支援でメモリ安全言語へ書き換え</text>
+            <text x="524" y="156" font-size="10.5" fill="#374151" font-family="sans-serif">• SOCは「アラート追跡」から</text>
+            <text x="532" y="172" font-size="10.5" fill="#374151" font-family="sans-serif">「防御エージェントへの方針指示」へ</text>
+          </svg>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-title">3行サマリー</div>
+          <ul>
+            <li>Google Cloud CISO Chris Betz氏が2026年総括記事を公開。年初は将来予測だった「エージェント型ハッキング」が年末には現実となり、偵察・脆弱性発見・悪用が<strong>数分〜数時間</strong>に圧縮されたと指摘。</li>
+            <li>Mandiantの調査でクラウド/SaaS侵入の<strong>83%がID侵害起点</strong>（COLD RELIC等）。LLMツールの普及も背景に1〜7月で月間CVE開示が倍増し、ゼロデイより既知のN-dayを狙う自律フレームワーク（ARTEX / Hexstrike / CAIRN）の悪用が急増。</li>
+            <li>対策として「Blast Radius（影響範囲）優先のパッチ」「暗号部品表（CBOM）作成」「Refresh・Remove・Rewrite（メモリ安全言語へのAI翻訳）」と、手作業の承認ゲートを廃した防御の自動化を提唱。</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-block">
+            <h4>SOCと開発組織への処方箋</h4>
+            <p>「自律防御は基礎の欠如を補えない」としつつ、人間のアナリストが分断されたコンソールを手で繋ぐ時代は終わったと強調。検証済み結論と可逆的な封じ込めアクションをガードレール内で自動提示する防御エージェント（Gemini TitaniumやVirusTotal Skills Scan等の流れ）にトリアージを任せ、人間はリスク許容度と封じ込めドクトリンの策定へシフトすべきだと結論づけています。</p>
+          </div>
+        </div>
+
+        <div class="social-box">
+          <div class="social-head">
+            <span class="social-title">X・コミュニティの反応</span>
+            <div class="metrics">
+              <span class="metric-pill">Mandiant 83% ID起点データ引用</span>
+              <span class="metric-pill">NemesIIS 6,000台影響・ARTEX言及</span>
+            </div>
+          </div>
+          <p class="social-body">
+            <strong>肯定的評価：</strong>「AI時代でも侵入の83%が結局IDと基本設定ミスという事実は、現場でパスキー強制と短期クレデンシャル移行を進める最大の説得材料になる」「パッチの優先度をCVSSではなく『インターネット到達性×影響半径（Blast Radius）』で逆転させる指針が現実的」とセキュリティ担当者に支持されています。<br />
+            <strong>懸念・ツッコミ：</strong>「脆弱性報告自体もAIエージェント生成のノイズで溢れており、トリアージ自動化とメモリ安全言語への書き換えを中堅以下の組織が数ヶ月で圧縮達成するのは容易ではない」という現場感も共有されています。
+          </p>
+        </div>
+
+        <div class="entry-footer">
+          <div class="source-links">
+            <a href="https://cloud.google.com/blog/products/identity-security/cloud-ciso-perspectives-3-cloud-security-lessons-from-2026" target="_blank" rel="noopener">Google Cloud Blog ↗</a>
+          </div>
+          <a class="x-link" href="https://x.com/search?q=%22cloud%20security%20lessons%20from%202026%22%20OR%20%22Chris%20Betz%22%20%2283%25%22&src=typed_query&f=top" target="_blank" rel="noopener">Xで反応を検索 ↗</a>
+        </div>
+      </article>
+
+      <!-- 10. AWS: Legacy ETL migration on Bedrock AgentCore + Bedrock Voyager & Claude 5.6 -->
+      <article class="digest-entry">
+        <div class="entry-meta">
+          <div class="meta-left">
+            <span class="source-badge">AWS</span>
+            <span class="pub-date">2026-12-21 公開</span>
+          </div>
+          <span class="buzz-badge buzz-news">[速報]</span>
+        </div>
+        <h3 class="entry-title">AWS が Amazon Bedrock AgentCore によるレガシーETL移行（移行コスト最大80%削減）を解説 — 同日 Bedrock で Claude 5.6 &amp; OpenAI Voyager も展開</h3>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 760 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AWS Bedrock AgentCore SLIM Architecture">
+            <rect x="1" y="1" width="758" height="213" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+            <text x="24" y="30" font-size="13" font-weight="700" fill="#111827" font-family="sans-serif">SnapLogic SLIM × Amazon Bedrock AgentCore による決定論的・分離型ETL移行基盤</text>
+
+            <rect x="24" y="50" width="165" height="105" rx="6" fill="#f9fafb" stroke="#d1d5db" />
+            <text x="106" y="74" font-size="12" font-weight="700" fill="#111827" text-anchor="middle" font-family="sans-serif">顧客環境（最小権限）</text>
+            <text x="106" y="98" font-size="10.5" fill="#374151" text-anchor="middle" font-family="sans-serif">メタデータのみエクスポート</text>
+            <text x="106" y="116" font-size="10" fill="#6b7280" text-anchor="middle" font-family="sans-serif">※レガシー環境へ直接接続なし</text>
+            <text x="106" y="138" font-size="10" fill="#4b5563" text-anchor="middle" font-family="sans-serif">機密値マスク後にS3へ</text>
+
+            <line x1="189" y1="102" x2="218" y2="102" stroke="#6b7280" stroke-width="1.5" />
+
+            <rect x="220" y="50" width="320" height="105" rx="6" fill="#eff6ff" stroke="#93c5fd" />
+            <text x="380" y="72" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle" font-family="sans-serif">Amazon Bedrock AgentCore Runtime</text>
+            <text x="234" y="94" font-size="10.5" fill="#1f2937" font-family="sans-serif">1. コード固定の決定論的オーケストレーション（5段階）</text>
+            <text x="234" y="112" font-size="10.5" fill="#1f2937" font-family="sans-serif">2. 出力検証＆部分失敗の隔離（他パイプラインは継続）</text>
+            <text x="234" y="130" font-size="10.5" fill="#1f2937" font-family="sans-serif">3. サンドボックス実行（外部通信・パッケージ導入遮断）</text>
+            <text x="234" y="146" font-size="10.5" fill="#1f2937" font-family="sans-serif">4. Claude on Bedrock 推論 / S3 Filesでセッション共有</text>
+
+            <line x1="540" y1="102" x2="569" y2="102" stroke="#6b7280" stroke-width="1.5" />
+
+            <rect x="571" y="50" width="165" height="105" rx="6" fill="#f9fafb" stroke="#d1d5db" />
+            <text x="653" y="74" font-size="12" font-weight="700" fill="#111827" text-anchor="middle" font-family="sans-serif">生成成果物 &amp; 状態</text>
+            <text x="653" y="98" font-size="10.5" fill="#374151" text-anchor="middle" font-family="sans-serif">Amazon S3 成果物保存</text>
+            <text x="653" y="116" font-size="10.5" fill="#374151" text-anchor="middle" font-family="sans-serif">Aurora PostgreSQL 状態管理</text>
+            <text x="653" y="136" font-size="10" font-weight="600" fill="#166534" text-anchor="middle" font-family="sans-serif">移行コスト最大 80% 削減</text>
+
+            <rect x="24" y="170" width="712" height="30" rx="5" fill="#f3f4f6" stroke="#e5e7eb" />
+            <text x="380" y="189" font-size="10.5" font-weight="600" fill="#374151" text-anchor="middle" font-family="sans-serif">12/21 Bedrock 同時展開: Claude Opus 5.6 / Sonnet 5.6 提供開始 ＋ OpenAI Voyager（GPT-Ada）利用可能に</text>
+          </svg>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-title">3行サマリー</div>
+          <ul>
+            <li>SnapLogicが <strong>Amazon Bedrock AgentCore</strong> 上に構築したAIレガシーETL移行ツール「SLIM」のアーキテクチャをAWS公式MLブログで詳解。自前でエージェント基盤を作らず移行コストを<strong>最大80%削減</strong>。</li>
+            <li>「ステージ順序はコードで固定し、推論だけをエージェントセッション内で行う決定論的オーケストレーション」「宣言ツール外アクセス・外部通信・パッケージ導入を遮断する最小権限サンドボックス」など本番設計の要点を公開。</li>
+            <li>同日AWSは、Amazon Bedrockでの <strong>Claude Opus 5.6 / Sonnet 5.6</strong> 即日提供に加え、<strong>OpenAI Voyagerプログラム（GPT-Ada）</strong> のAWS顧客向け提供開始もアナウンス。</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-block">
+            <h4>実務に効くエージェント設計パターン</h4>
+            <p>レガシーETLの移行は「1対1の逐語変換」では新プラットフォームの利点を活かせない一方、自由すぎるエージェントは暴走・コスト超過を招きます。SLIMは顧客の実システムへ一切接続せずメタデータエクスポートのみをS3・S3 Files・Aurora PostgreSQLで扱い、各ステップの完了ルール検証（部分失敗時は該当フローのみ切り離し）と同時実行セッション数上限によるBedrockスループット保護を徹底。加えて同日BedrockがAnthropic最新5.6系とOpenAI Voyagerの双方をIAM/CloudTrail/Guardrails配下に取り込んだことで、マルチモデル戦略のハブとしての存在感を改めて示しました。</p>
+          </div>
+        </div>
+
+        <div class="social-box">
+          <div class="social-head">
+            <span class="social-title">X・コミュニティの反応</span>
+            <div class="metrics">
+              <span class="metric-pill">AWS ML Blog / What's New 複数同時公開</span>
+              <span class="metric-pill">移行コスト最大80%削減</span>
+            </div>
+          </div>
+          <p class="social-body">
+            <strong>肯定的評価：</strong>「全部を自律エージェントに丸投げせず、パイプラインの順序は決定論的なコードで固定し、各セッション内の推論だけをAgentCoreで隔離・制御するパターンはエンタープライズの模範」「Bedrock上でClaude 5.6とGPT-Ada/6.2 Cyberの両方を同一IAMで扱える利便性が強い」とクラウド設計者から評価。<br />
+            <strong>懸念・ツッコミ：</strong>「AgentCoreとBedrockのモデル提供はリージョン差が大きく、東京リージョン等で最新機能・CRISプロファイルが即座に揃うかを都度確認する必要がある」との実務的な指摘も見られます。
+          </p>
+        </div>
+
+        <div class="entry-footer">
+          <div class="source-links">
+            <a href="https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/" target="_blank" rel="noopener">AWS ML Blog (AgentCore) ↗</a>
+            <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/" target="_blank" rel="noopener">Bedrock Voyager ↗</a>
+            <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/" target="_blank" rel="noopener">Bedrock Claude 5.6 ↗</a>
+          </div>
+          <a class="x-link" href="https://x.com/search?q=(%22Bedrock%20AgentCore%22%20OR%20%22SnapLogic%22)%20OR%20(%22Amazon%20Bedrock%22%20(%22Opus%205.6%22%20OR%20%22Voyager%22))&src=typed_query&f=top" target="_blank" rel="noopener">Xで反応を検索 ↗</a>
+        </div>
+      </article>
+
+    </main>
+
+    <footer class="page-footer">
+      <p>Daily Official Tech Digest — 2026年12月22日（火）号（Asia/Tokyo） • <a href="./index.html">アーカイブ一覧へ戻る</a></p>
+    </footer>
+  </div>
+</body>
+</html>
